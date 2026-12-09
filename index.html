@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Сучасний комп’ютерний клуб CyberZone у Дніпрі. RTX до 4090, монітори до 360 Гц та PS5 Lounge. Обирай зону та бронюй онлайн за 30 секунд!">
+  <title>Комп’ютерний клуб CyberZone у Дніпрі | Забронювати ПК 24/7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { container: false }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
+
+  <header class="sticky top-0 z-40 border-b border-[#5A6488] bg-[#0A0E1A]">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <a
+        href="#top"
+        aria-label="CyberZone — на головну"
+        class="flex min-h-11 items-center gap-2 rounded-md text-lg font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+      >
+        <img src="assets/images/logo.svg" alt="" width="40" height="40" class="h-10 w-10">
+        <span>CyberZone</span>
+      </a>
+
+      <nav class="hidden lg:block" aria-label="Основна навігація">
+        <ul class="flex items-center gap-6">
+          <li>
+            <a href="#zones" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Зони</a>
+          </li>
+          <li>
+            <a href="#calculator" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Бронювання</a>
+          </li>
+          <li>
+            <a href="#bar" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Бар</a>
+          </li>
+          <li>
+            <a href="#tournaments-list" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Турніри</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hidden items-center gap-3 lg:flex">
+        <button
+          type="button"
+          data-open-login
+          class="flex min-h-12 items-center justify-center rounded-lg border border-[#5A6488] px-5 font-semibold transition-colors hover:border-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+        >Увійти</button>
+        <div data-user-view class="hidden min-h-12 items-center gap-3">
+          <a href="#account" data-user-name class="flex min-h-11 items-center rounded-md text-sm font-semibold text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"></a>
+          <button type="button" data-logout class="flex min-h-11 items-center rounded-md px-2 text-sm text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Вийти</button>
+        </div>
+        <a
+          href="#calculator"
+          class="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+        >Забронювати <span aria-hidden="true">→</span></a>
+      </div>
+
+      <details class="group lg:hidden">
+        <summary
+          class="flex min-h-11 cursor-pointer list-none items-center gap-2 whitespace-nowrap rounded-lg border border-[#5A6488] px-3 transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] [&::-webkit-details-marker]:hidden"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span class="whitespace-nowrap group-open:hidden">Меню</span>
+          <span class="hidden whitespace-nowrap group-open:inline">Закрити ×</span>
+        </summary>
+
+        <div class="absolute inset-x-0 top-full z-50 max-h-[80vh] overflow-y-auto border-b border-[#5A6488] bg-[#0A0E1A] px-4 py-6">
+          <nav class="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2" aria-label="Мобільна навігація">
+            <section>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#00E5FF]">Ігрові простори</p>
+              <ul>
+                <li><a href="#zones" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Зони та ціни</a></li>
+                <li><a href="#zones" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Standard · Pro · VIP</a></li>
+                <li><a href="#zones" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Console · VR · Lounge</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#00E5FF]">Сервіси</p>
+              <ul>
+                <li><a href="#calculator" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Бронювання</a></li>
+                <li><a href="#bar" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Бар та лаунж</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#00E5FF]">Інформація</p>
+              <ul>
+                <li><a href="#top" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Головна</a></li>
+                <li><a href="#tournaments-list" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Турніри та членство</a></li>
+              </ul>
+            </section>
+
+            <section>
+              <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#00E5FF]">Швидкий доступ</p>
+              <ul>
+                <li>
+                  <button type="button" data-open-login class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Увійти</button>
+                  <div data-user-view class="hidden min-h-11 items-center gap-3">
+                    <a href="#account" data-user-name class="flex min-h-11 items-center rounded-md text-sm font-semibold text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"></a>
+                    <button type="button" data-logout class="flex min-h-11 items-center rounded-md px-2 text-sm text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Вийти</button>
+                  </div>
+                </li>
+                <li>
+                  <a href="#calculator" class="my-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">
+                    Забронювати <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+                <li><a href="tel:+380662224545" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">+380 66 222 45 45</a></li>
+              </ul>
+            </section>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-space" id="top" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="assets/images/hero_bg.webm" type="video/webm">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-grid ">
+        <div class="hero-copy ">
+          <div class="live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE</span>
+            <span class="live-separator" aria-hidden="true"></span>
+            <span>12 з 50 ПК вільні</span>
+          </div>
+
+          <h1 id="hero-title" >CyberZone. Твоя арена. Твій максимальний FPS.</h1>
+          <p class="hero-lead">Топове залізо 24/7. Забронюй ПК або Lounge-зону за 30 секунд без дзвінків.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#calculator">Забронювати <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i></a>
+            <a class="button button-outline button-large" href="#zones">Обрати зону</a>
+          </div>
+
+          <p class="hero-meta">50 ПК · 6 просторів · Один рівень вище</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section-space" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">01 / Чому CyberZone</p>
+          <h2 id="benefits-title">Чому варто обрати саме нас</h2>
+          <p>Усе, що потрібно для комфортної гри та впевненого результату.</p>
+        </header>
+
+        <div class="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <a
+            href="#calculator"
+            class="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+          >
+            <article class="flex min-h-36 w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-colors group-hover:border-[#B79BFF] group-focus-visible:border-[#00E5FF]">
+              <div class="min-w-0 flex-1">
+                <h3 class="mb-2 break-words text-[#EAF0FF]">Карта залу в реальному часі</h3>
+                <p class="break-words font-['Inter'] text-sm leading-5 text-[#9AA6C7]">Перевіряй доступність і обирай місця поруч.</p>
+              </div>
+              <img class="h-20 w-20 shrink-0 object-contain md:h-[120px] md:w-[120px]" src="assets/icons/booking.png" alt="" loading="lazy" width="120" height="120">
+            </article>
+          </a>
+
+          <a
+            href="#calculator"
+            class="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+          >
+            <article class="flex min-h-36 w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-colors group-hover:border-[#B79BFF] group-focus-visible:border-[#00E5FF]">
+              <div class="min-w-0 flex-1">
+                <h3 class="mb-2 break-words text-[#EAF0FF]">Калькулятор вартості</h3>
+                <p class="break-words font-['Inter'] text-sm leading-5 text-[#9AA6C7]">Бачиш повну суму ще до бронювання.</p>
+              </div>
+              <img class="h-20 w-20 shrink-0 object-contain md:h-[120px] md:w-[120px]" src="assets/icons/calculator.png" alt="" loading="lazy" width="120" height="120">
+            </article>
+          </a>
+
+          <a
+            href="#zones"
+            class="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+          >
+            <article class="flex min-h-36 w-full min-w-0 items-center justify-between gap-4 rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-colors group-hover:border-[#B79BFF] group-focus-visible:border-[#00E5FF]">
+              <div class="min-w-0 flex-1">
+                <h3 class="mb-2 break-words text-[#EAF0FF]">Розумний фільтр ПК (GPU / Гц)</h3>
+                <p class="break-words font-['Inter'] text-sm leading-5 text-[#9AA6C7]">Знайди обладнання під свою гру.</p>
+              </div>
+              <img class="h-20 w-20 shrink-0 object-contain md:h-[120px] md:w-[120px]" src="assets/icons/pc.png" alt="" loading="lazy" width="120" height="120">
+            </article>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space section-muted" id="zones" aria-labelledby="zones-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">02 / Обирай свій рівень</p>
+          <h2 id="zones-title">Шість просторів для гри</h2>
+          <p>Від першого матчу до турнірного фіналу. Обладнання, атмосфера й тариф під твій сценарій.</p>
+        </header>
+
+        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="h-full min-w-0">
+            <article class="flex h-full min-h-[260px] flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#B79BFF] focus-within:border-[#B79BFF]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-['Inter'] text-xs font-medium text-[#B79BFF]">01</span>
+                <span class="rounded-lg border border-[#5A6488] px-2 py-1 font-['Inter'] text-xs uppercase tracking-wider text-[#9AA6C7]">PC</span>
+              </div>
+              <h3 class="mt-4 mb-1 text-[#EAF0FF]">Standard</h3>
+              <p class="mb-4 font-['Inter'] text-sm leading-5 text-[#9AA6C7]">RTX 3060 · 144 Гц</p>
+              <p class="mt-auto mb-4 font-['JetBrains_Mono'] text-base font-medium leading-6">
+                <span class="text-[#9AA6C7]">від</span>
+                <strong class="font-medium text-[#EAF0FF]">60 грн</strong>
+                <span class="text-[#9AA6C7]">/ год</span>
+              </p>
+              <a href="#calculator" aria-label="Обрати зону Standard" class="flex min-h-11 items-center justify-between border-t border-[#5A6488] pt-3 font-['Inter'] text-sm font-semibold text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати →</a>
+            </article>
+          </li>
+
+          <li class="h-full min-w-0">
+            <article class="flex h-full min-h-[260px] flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#B79BFF] focus-within:border-[#B79BFF]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-['Inter'] text-xs font-medium text-[#B79BFF]">02</span>
+                <span class="rounded-lg border border-[#5A6488] px-2 py-1 font-['Inter'] text-xs uppercase tracking-wider text-[#9AA6C7]">PC</span>
+              </div>
+              <h3 class="mt-4 mb-1 text-[#EAF0FF]">Pro</h3>
+              <p class="mb-4 font-['Inter'] text-sm leading-5 text-[#9AA6C7]">RTX 4070 · 240 Гц</p>
+              <p class="mt-auto mb-4 font-['JetBrains_Mono'] text-base font-medium leading-6">
+                <span class="text-[#9AA6C7]">від</span>
+                <strong class="font-medium text-[#EAF0FF]">90 грн</strong>
+                <span class="text-[#9AA6C7]">/ год</span>
+              </p>
+              <a href="#calculator" aria-label="Обрати зону Pro" class="flex min-h-11 items-center justify-between border-t border-[#5A6488] pt-3 font-['Inter'] text-sm font-semibold text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати →</a>
+            </article>
+          </li>
+
+          <li class="h-full min-w-0">
+            <article class="flex h-full min-h-[260px] flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#B79BFF] focus-within:border-[#B79BFF]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-['Inter'] text-xs font-medium text-[#B79BFF]">03</span>
+                <span class="rounded-lg border border-[#5A6488] px-2 py-1 font-['Inter'] text-xs uppercase tracking-wider text-[#9AA6C7]">PC</span>
+              </div>
+              <h3 class="mt-4 mb-1 text-[#EAF0FF]">VIP</h3>
+              <p class="mb-4 font-['Inter'] text-sm leading-5 text-[#9AA6C7]">RTX 4090 · 360 Гц</p>
+              <p class="mt-auto mb-4 font-['JetBrains_Mono'] text-base font-medium leading-6">
+                <span class="text-[#9AA6C7]">від</span>
+                <strong class="font-medium text-[#EAF0FF]">150 грн</strong>
+                <span class="text-[#9AA6C7]">/ год</span>
+              </p>
+              <a href="#calculator" aria-label="Обрати зону VIP" class="flex min-h-11 items-center justify-between border-t border-[#5A6488] pt-3 font-['Inter'] text-sm font-semibold text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати →</a>
+            </article>
+          </li>
+
+          <li class="h-full min-w-0">
+            <article class="flex h-full min-h-[260px] flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#B79BFF] focus-within:border-[#B79BFF]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-['Inter'] text-xs font-medium text-[#B79BFF]">04</span>
+                <span class="rounded-lg border border-[#5A6488] px-2 py-1 font-['Inter'] text-xs uppercase tracking-wider text-[#9AA6C7]">CONSOLE</span>
+              </div>
+              <h3 class="mt-4 mb-1 text-[#EAF0FF]">Console</h3>
+              <p class="mb-4 font-['Inter'] text-sm leading-5 text-[#9AA6C7]">PS5 / Xbox · 4K</p>
+              <p class="mt-auto mb-4 font-['JetBrains_Mono'] text-base font-medium leading-6">
+                <span class="text-[#9AA6C7]">від</span>
+                <strong class="font-medium text-[#EAF0FF]">80 грн</strong>
+                <span class="text-[#9AA6C7]">/ год</span>
+              </p>
+              <a href="#calculator" aria-label="Обрати зону Console" class="flex min-h-11 items-center justify-between border-t border-[#5A6488] pt-3 font-['Inter'] text-sm font-semibold text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати →</a>
+            </article>
+          </li>
+
+          <li class="h-full min-w-0">
+            <article class="flex h-full min-h-[260px] flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#B79BFF] focus-within:border-[#B79BFF]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-['Inter'] text-xs font-medium text-[#B79BFF]">05</span>
+                <span class="rounded-lg border border-[#5A6488] px-2 py-1 font-['Inter'] text-xs uppercase tracking-wider text-[#9AA6C7]">VR</span>
+              </div>
+              <h3 class="mt-4 mb-1 text-[#EAF0FF]">VR</h3>
+              <p class="mb-4 font-['Inter'] text-sm leading-5 text-[#9AA6C7]">Valve Index</p>
+              <p class="mt-auto mb-4 font-['JetBrains_Mono'] text-base font-medium leading-6">
+                <span class="text-[#9AA6C7]">від</span>
+                <strong class="font-medium text-[#EAF0FF]">120 грн</strong>
+                <span class="text-[#9AA6C7]">/ год</span>
+              </p>
+              <a href="#calculator" aria-label="Обрати зону VR" class="flex min-h-11 items-center justify-between border-t border-[#5A6488] pt-3 font-['Inter'] text-sm font-semibold text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати →</a>
+            </article>
+          </li>
+
+          <li class="h-full min-w-0">
+            <article class="flex h-full min-h-[260px] flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-6 transition-[border-color,transform] hover:-translate-y-0.5 hover:border-[#B79BFF] focus-within:border-[#B79BFF]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="font-['Inter'] text-xs font-medium text-[#B79BFF]">06</span>
+                <span class="rounded-lg border border-[#5A6488] px-2 py-1 font-['Inter'] text-xs uppercase tracking-wider text-[#9AA6C7]">GROUP</span>
+              </div>
+              <h3 class="mt-4 mb-1 text-[#EAF0FF]">Lounge</h3>
+              <p class="mb-4 font-['Inter'] text-sm leading-5 text-[#9AA6C7]">До 8 гостей</p>
+              <p class="mt-auto mb-4 font-['JetBrains_Mono'] text-base font-medium leading-6">
+                <strong class="font-medium text-[#EAF0FF]">600 грн</strong>
+                <span class="text-[#9AA6C7]">/ год</span>
+              </p>
+              <a href="#calculator" aria-label="Обрати зону Lounge" class="flex min-h-11 items-center justify-between border-t border-[#5A6488] pt-3 font-['Inter'] text-sm font-semibold text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати →</a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="zone-comparison-title">
+      <header class="mb-8">
+        <h2 id="zone-comparison-title" class="mb-3 text-2xl leading-8 text-[#EAF0FF] min-[681px]:text-[32px] min-[681px]:leading-10">Порівняй зони та ціни</h2>
+        <p class="text-base leading-6 text-[#9AA6C7]">Обирай за характеристиками та вартістю. Невказані дані позначені окремо.</p>
+      </header>
+      <div class="rounded-xl border border-[#5A6488] bg-[#121829]">
+        <div class="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" tabindex="0" role="region" aria-label="Таблиця порівняння зон із горизонтальною прокруткою">
+        <table class="w-full min-w-[640px] border-collapse text-left">
+          <thead>
+            <tr class="border-b border-[#5A6488] text-[#B79BFF]">
+              <th scope="col" class="w-[18%] break-words px-1 py-3 text-xs leading-4 sm:px-3">Зона</th>
+              <th scope="col" class="w-[17%] break-words px-1 py-3 text-xs leading-4 sm:px-3">GPU</th>
+              <th scope="col" class="w-[16%] break-words px-1 py-3 text-xs leading-4 sm:px-3">Монітор</th>
+              <th scope="col" class="w-[17%] break-words px-1 py-3 text-xs leading-4 sm:px-3">Ціна / год</th>
+              <th scope="col" class="w-[32%] break-words px-1 py-3 text-xs leading-4 sm:px-3">Нічний тариф</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#5A6488] text-xs leading-4 text-[#EAF0FF] sm:text-sm">
+            <tr>
+              <th scope="row" class="break-words px-1 py-3 font-semibold sm:px-3">Standard</th>
+              <td class="break-words px-1 py-3 sm:px-3">RTX 3060</td>
+              <td class="break-words px-1 py-3 sm:px-3">144 Гц</td>
+              <td class="break-words px-1 py-3 font-['JetBrains_Mono'] sm:px-3">від 60 грн</td>
+              <td class="break-words px-1 py-3 sm:px-3">800 грн</td>
+            </tr>
+            <tr>
+              <th scope="row" class="break-words px-1 py-3 font-semibold sm:px-3">Pro</th>
+              <td class="break-words px-1 py-3 sm:px-3">RTX 4070</td>
+              <td class="break-words px-1 py-3 sm:px-3">240 Гц</td>
+              <td class="break-words px-1 py-3 font-['JetBrains_Mono'] sm:px-3">від 90 грн</td>
+              <td class="break-words px-1 py-3 sm:px-3">1 200 грн</td>
+            </tr>
+            <tr>
+              <th scope="row" class="break-words px-1 py-3 font-semibold sm:px-3">VIP</th>
+              <td class="break-words px-1 py-3 sm:px-3">RTX 4090</td>
+              <td class="break-words px-1 py-3 sm:px-3">360 Гц</td>
+              <td class="break-words px-1 py-3 font-['JetBrains_Mono'] sm:px-3">від 150 грн</td>
+              <td class="break-words px-1 py-3 sm:px-3">1 800 грн</td>
+            </tr>
+            <tr>
+              <th scope="row" class="break-words px-1 py-3 font-semibold sm:px-3">Console</th>
+              <td class="break-words px-1 py-3 sm:px-3">Консоль PS5 / Xbox</td>
+              <td class="break-words px-1 py-3 sm:px-3">4K</td>
+              <td class="break-words px-1 py-3 font-['JetBrains_Mono'] sm:px-3">від 80 грн</td>
+              <td class="break-words px-1 py-3 sm:px-3">1 000 грн</td>
+            </tr>
+            <tr>
+              <th scope="row" class="break-words px-1 py-3 font-semibold sm:px-3">VR</th>
+              <td class="break-words px-1 py-3 sm:px-3">VR-шолом</td>
+              <td class="break-words px-1 py-3 sm:px-3">Valve Index</td>
+              <td class="break-words px-1 py-3 font-['JetBrains_Mono'] sm:px-3">від 120 грн</td>
+              <td class="break-words px-1 py-3 sm:px-3">1 000 грн</td>
+            </tr>
+            <tr>
+              <th scope="row" class="break-words px-1 py-3 font-semibold sm:px-3">Lounge</th>
+              <td class="break-words px-1 py-3 sm:px-3">—</td>
+              <td class="break-words px-1 py-3 sm:px-3">—</td>
+              <td class="break-words px-1 py-3 font-['JetBrains_Mono'] sm:px-3">600 грн</td>
+              <td class="break-words px-1 py-3 sm:px-3">2 500 грн · 23:00–08:00</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 pb-16" aria-labelledby="games-title">
+      <header class="mb-8">
+        <h2 id="games-title" class="mb-3 text-2xl leading-8 text-[#EAF0FF] min-[681px]:text-[32px] min-[681px]:leading-10">Ігровий каталог</h2>
+      </header>
+      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="overflow-hidden rounded-t-xl">
+              <img src="assets/images/cs.webp" alt="Counter-Strike 2" width="1456" height="254" loading="lazy" class="w-full h-auto block">
+            </div>
+            <div class="p-6">
+              <h3 class="text-[#EAF0FF]">CS2</h3>
+              <p class="mt-2 text-sm text-[#9AA6C7]">Шутер · ПК</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="overflow-hidden rounded-t-xl">
+              <img src="assets/images/dot.webp" alt="Dota 2" width="1564" height="262" loading="lazy" class="w-full h-auto block">
+            </div>
+            <div class="p-6">
+              <h3 class="text-[#EAF0FF]">Dota 2</h3>
+              <p class="mt-2 text-sm text-[#9AA6C7]">MOBA · ПК</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="overflow-hidden rounded-t-xl">
+              <img src="assets/images/fc2026.webp" alt="EA SPORTS FC 26" width="1490" height="250" loading="lazy" class="w-full h-auto block">
+            </div>
+            <div class="p-6">
+              <h3 class="text-[#EAF0FF]">FC 26</h3>
+              <p class="mt-2 text-sm text-[#9AA6C7]">Спорт · PS5 / Xbox</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section-space" id="calculator" aria-labelledby="calculator-title">
+      <div class="container calculator-layout">
+        <div class="calculator-copy">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">03 / Твій час — твої правила</p>
+          <h2 id="calculator-title">Розрахуй свій наступний матч</h2>
+          <p>Обери параметри — сума без прихованих доплат.</p>
+          <aside class="calculator-note">
+            <span class="note-mark" aria-hidden="true">i</span>
+            <p>Підсумкова вартість залежить від обраної зони та часу відвідування.</p>
+          </aside>
+        </div>
+
+        <div class="booking-card">
+          <form action="index.html#booking-form" method="get">
+            <p class="mb-4 text-sm text-[#9AA6C7]">Оберіть зону, дату й тривалість, щоб побачити вартість.</p>
+            <div class="form-field">
+              <label for="zone">Зона</label>
+              <select id="zone" name="zone" required>
+                <option value="">Обери зону</option>
+                <option value="standard">Standard — від 60 грн/год</option>
+                <option value="pro">Pro — від 90 грн/год</option>
+                <option value="vip">VIP — від 150 грн/год</option>
+                <option value="console">Console — від 80 грн/год</option>
+                <option value="vr">VR — від 120 грн/год</option>
+                <option value="lounge">Lounge — 600 грн/год</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="booking-date">Дата</label>
+                <input id="booking-date" name="date" type="date" class="w-full min-w-0 max-w-full appearance-none text-left min-h-12 [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:min-h-[1.5em]" required>
+              </div>
+              <div class="form-field">
+                <label for="duration">Тривалість</label>
+                <select id="duration" name="duration">
+                  <option value="1">1 година</option>
+                  <option value="2">2 години</option>
+                  <option value="3">3 години</option>
+                  <option value="4">4 години</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="seats">Кількість місць</label>
+              <input id="seats" name="seats" type="number" min="1" max="8" step="1" value="1" required>
+            </div>
+            <dl class="booking-total">
+              <dt>Разом:</dt>
+              <dd><strong id="booking-total" aria-live="polite">— грн</strong></dd>
+            </dl>
+            <p id="booking-breakdown" class="mb-4 text-sm text-[#9AA6C7]" aria-live="polite">Оберіть зону</p>
+            <button class="button button-full min-h-12 bg-[#7B2FFF] active:bg-[#7B2FFF] hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="submit">Перейти до бронювання <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <script src="js/calculator.js" defer></script>
+    <script src="js/booking.js" defer></script>
+
+    <section class="section-space" aria-labelledby="booking-step-title">
+      <div class="container">
+        <header id="booking-progress" class="section-heading">
+          <p id="booking-step-count" class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]" aria-live="polite">Крок 1 з 3</p>
+          <h2 id="booking-step-title" class="text-[#EAF0FF]">Параметри</h2>
+        </header>
+
+        <section id="booking-step-parameters" aria-label="Параметри бронювання">
+          <form id="booking-form" class="booking-card grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)]">
+            <div class="min-w-0">
+              <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+                <div class="form-field">
+                  <label for="booking-zone">Зона</label>
+                  <select id="booking-zone" name="zone" required>
+                    <option value="">Оберіть зону</option>
+                    <option value="standard">Standard</option>
+                    <option value="pro">Pro</option>
+                    <option value="vip">VIP</option>
+                    <option value="console">Console</option>
+                    <option value="vr">VR</option>
+                    <option value="lounge">Lounge</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="reservation-date">Дата</label>
+                  <input id="reservation-date" name="date" type="date" class="w-full min-w-0 max-w-full appearance-none text-left min-h-12 [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:min-h-[1.5em]" required>
+                </div>
+                <div class="form-field">
+                  <label for="booking-start-time">Час початку</label>
+                  <input id="booking-start-time" name="time" type="time" class="w-full min-w-0 max-w-full appearance-none text-left min-h-12 [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:min-h-[1.5em]" required>
+                </div>
+                <div class="form-field">
+                  <label for="booking-duration">Тривалість</label>
+                  <select id="booking-duration" name="duration" required>
+                    <option value="">Оберіть тривалість</option>
+                    <option value="1">1 година</option>
+                    <option value="2">2 години</option>
+                    <option value="3">3 години</option>
+                    <option value="4">4 години</option>
+                  </select>
+                </div>
+                <div class="form-field sm:col-span-2">
+                  <label for="booking-seats">Кількість місць</label>
+                  <input id="booking-seats" name="seats" type="number" min="1" max="8" step="1" required>
+                </div>
+              </div>
+
+              <fieldset class="mt-4 rounded-xl border border-[#5A6488] p-4 md:p-6">
+                <legend class="px-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#EAF0FF]">Характеристики ПК</legend>
+                <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+                  <div class="form-field">
+                    <label for="gpu">Відеокарта</label>
+                    <select id="gpu" name="gpu">
+                      <option value="">Оберіть відеокарту</option>
+                      <option value="rtx-3060">RTX 3060</option>
+                      <option value="rtx-4070">RTX 4070</option>
+                      <option value="rtx-4080">RTX 4080</option>
+                      <option value="rtx-4090">RTX 4090</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="monitor">Частота монітора</label>
+                    <select id="monitor" name="monitor">
+                      <option value="">Оберіть частоту</option>
+                      <option value="144">144 Гц</option>
+                      <option value="240">240 Гц</option>
+                      <option value="360">360 Гц</option>
+                    </select>
+                  </div>
+                  <div class="form-field sm:col-span-2">
+                    <label for="ram">Оперативна пам’ять</label>
+                    <select id="ram" name="ram">
+                      <option value="">Оберіть обсяг пам’яті</option>
+                      <option value="16">16 ГБ</option>
+                      <option value="32">32 ГБ</option>
+                    </select>
+                  </div>
+                </div>
+
+                <fieldset class="mt-2">
+                  <legend class="mb-2 text-sm font-semibold text-[#EAF0FF]">Периферія</legend>
+                  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#9AA6C7]">
+                      <input class="h-4 w-4 accent-[#7B2FFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="checkbox" name="peripherals" value="mechanical-keyboard-headset">
+                      <span>Механічна клавіатура / гарнітура</span>
+                    </label>
+                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#9AA6C7]">
+                      <input class="h-4 w-4 accent-[#7B2FFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="checkbox" name="peripherals" value="gaming-mouse">
+                      <span>Ігрова миша</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </fieldset>
+            </div>
+
+            <aside class="flex flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-5 md:p-6" aria-label="Орієнтовна вартість">
+              <h3 class="mb-4 text-xl text-[#EAF0FF]">Орієнтовна сума</h3>
+              <dl class="booking-total">
+                <dt>Разом:</dt>
+                <dd><strong id="booking-estimate-total" aria-live="polite">— грн</strong></dd>
+              </dl>
+              <p id="booking-estimate-breakdown" class="mt-3 text-sm text-[#9AA6C7]" aria-live="polite">Оберіть зону, тривалість і кількість місць.</p>
+              <button id="to-map" class="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#7B2FFF] px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button">
+                До карти залу <span aria-hidden="true">→</span>
+              </button>
+            </aside>
+          </form>
+        </section>
+
+        <section id="booking-step-map" aria-label="Крок 2: вибір місць" hidden>
+          <div class="booking-card">
+            <h3 class="mb-6 text-[#EAF0FF]">Оберіть місця</h3>
+            <div id="seat-grid" class="grid w-full grid-cols-10 gap-1 sm:gap-2" role="group" aria-label="Схема залу, 50 місць"></div>
+            <template id="seat-button-template">
+              <button type="button" class="aspect-square min-w-0 w-full rounded-md border border-[#5A6488] bg-[#0A0E1A] p-0 text-[10px] font-semibold leading-none text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] sm:text-sm"></button>
+            </template>
+            <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#9AA6C7]" aria-label="Легенда місць">
+              <li class="flex items-center gap-2"><span class="h-4 w-4 rounded border border-[#5A6488] bg-[#0A0E1A]" aria-hidden="true"></span>Вільно</li>
+              <li class="flex items-center gap-2"><span class="h-4 w-4 rounded border border-[#5A6488] bg-[#5A6488]" aria-hidden="true"></span>Зайнято</li>
+              <li class="flex items-center gap-2"><span class="h-4 w-4 rounded border border-[#7B2FFF] bg-[#7B2FFF]" aria-hidden="true"></span>Обрано</li>
+            </ul>
+            <p id="seat-selection-summary" class="mt-6 font-medium text-[#EAF0FF]" aria-live="polite">Обрано: — · 0 місць</p>
+            <p id="seat-selection-message" class="mt-2 min-h-5 text-sm text-[#FFB020]" role="status" aria-live="polite"></p>
+            <p class="mt-3 font-['JetBrains_Mono'] text-base font-medium text-[#EAF0FF]">Разом: <strong id="booking-map-total">— грн</strong></p>
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
+              <button id="back-to-parameters" class="flex min-h-12 items-center justify-center rounded-lg border border-[#5A6488] px-5 font-semibold text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button">Назад</button>
+              <button id="to-confirm" class="flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:cursor-not-allowed disabled:opacity-50" type="button" disabled>До підтвердження</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="booking-step-confirmation" aria-label="Крок 3: підтвердження" hidden>
+          <form id="confirmation-form" class="booking-card space-y-8">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
+              <div class="min-w-0 space-y-8">
+                <fieldset class="rounded-xl border border-[#5A6488] p-4 md:p-6">
+                  <legend class="px-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#EAF0FF]">Додаткові послуги з бару</legend>
+                  <ul class="space-y-3">
+                    <li class="flex flex-wrap items-center justify-between gap-3">
+                      <div><p class="font-semibold text-[#EAF0FF]">Снеки</p><p class="text-sm text-[#9AA6C7]">110 грн</p></div>
+                      <div class="flex items-center gap-2">
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:opacity-50" type="button" data-service-decrease="snacks" aria-label="Зменшити кількість снеків" disabled>−</button>
+                        <output id="service-snacks-quantity" class="min-w-8 text-center font-medium text-[#EAF0FF]" aria-live="polite">0</output>
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button" data-service-increase="snacks" aria-label="Збільшити кількість снеків">+</button>
+                      </div>
+                    </li>
+                    <li class="flex flex-wrap items-center justify-between gap-3">
+                      <div><p class="font-semibold text-[#EAF0FF]">Лимонад</p><p class="text-sm text-[#9AA6C7]">60 грн</p></div>
+                      <div class="flex items-center gap-2">
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:opacity-50" type="button" data-service-decrease="lemonade" aria-label="Зменшити кількість лимонаду" disabled>−</button>
+                        <output id="service-lemonade-quantity" class="min-w-8 text-center font-medium text-[#EAF0FF]" aria-live="polite">0</output>
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button" data-service-increase="lemonade" aria-label="Збільшити кількість лимонаду">+</button>
+                      </div>
+                    </li>
+                    <li class="flex flex-wrap items-center justify-between gap-3">
+                      <div><p class="font-semibold text-[#EAF0FF]">Енергетик</p><p class="text-sm text-[#9AA6C7]">85 грн</p></div>
+                      <div class="flex items-center gap-2">
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:opacity-50" type="button" data-service-decrease="energy" aria-label="Зменшити кількість енергетиків" disabled>−</button>
+                        <output id="service-energy-quantity" class="min-w-8 text-center font-medium text-[#EAF0FF]" aria-live="polite">0</output>
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button" data-service-increase="energy" aria-label="Збільшити кількість енергетиків">+</button>
+                      </div>
+                    </li>
+                    <li class="flex flex-wrap items-center justify-between gap-3">
+                      <div><p class="font-semibold text-[#EAF0FF]">Брауні</p><p class="text-sm text-[#9AA6C7]">70 грн</p></div>
+                      <div class="flex items-center gap-2">
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] disabled:opacity-50" type="button" data-service-decrease="brownie" aria-label="Зменшити кількість брауні" disabled>−</button>
+                        <output id="service-brownie-quantity" class="min-w-8 text-center font-medium text-[#EAF0FF]" aria-live="polite">0</output>
+                        <button class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#5A6488] text-lg text-[#EAF0FF] hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button" data-service-increase="brownie" aria-label="Збільшити кількість брауні">+</button>
+                      </div>
+                    </li>
+                  </ul>
+                </fieldset>
+
+                <fieldset class="rounded-xl border border-[#5A6488] p-4 md:p-6">
+                  <legend class="px-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#EAF0FF]">Контакти</legend>
+                  <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+                    <div class="form-field">
+                      <label for="customer-name">Ім’я</label>
+                      <input id="customer-name" name="customerName" type="text" autocomplete="given-name" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="customer-phone">Телефон</label>
+                      <input id="customer-phone" class="peer" name="customerPhone" type="tel" autocomplete="tel" placeholder="+380 XX XXX XX XX" pattern="\+380[0-9]{9}" aria-describedby="customer-phone-error" required>
+                      <p id="customer-phone-error" class="hidden text-sm text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex">Введіть номер у форматі +380 і 9 цифр.</p>
+                    </div>
+                    <div class="form-field sm:col-span-2">
+                      <label for="customer-email">Email</label>
+                      <input id="customer-email" name="customerEmail" type="email" autocomplete="email" required>
+                    </div>
+                  </div>
+                  <div class="form-field mt-2">
+                    <label for="booking-wishes">Побажання <span class="text-sm font-normal text-[#9AA6C7]">(необов’язково)</span></label>
+                    <textarea id="booking-wishes" name="wishes" maxlength="500" rows="3" aria-describedby="booking-wishes-count" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"></textarea>
+                    <p id="booking-wishes-count" class="text-right text-sm text-[#9AA6C7]" aria-live="polite">0/500</p>
+                  </div>
+                </fieldset>
+
+                <fieldset class="rounded-xl border border-[#5A6488] p-4 md:p-6">
+                  <legend class="px-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#EAF0FF]">Спосіб оплати</legend>
+                  <div class="space-y-3">
+                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#9AA6C7]">
+                      <input class="h-4 w-4 accent-[#7B2FFF]" type="radio" name="paymentMethod" value="online" disabled>
+                      <span>Онлайн <span class="block text-xs">Недоступно в демо-версії</span></span>
+                    </label>
+                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#EAF0FF]">
+                      <input class="h-4 w-4 accent-[#7B2FFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="radio" name="paymentMethod" value="reception" checked>
+                      <span>На ресепшені</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <aside class="flex flex-col rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-5 md:p-6" aria-label="Підсумок бронювання">
+                <h3 class="mb-4 text-xl text-[#EAF0FF]">Підсумок бронювання</h3>
+                <dl class="space-y-3 text-sm">
+                  <div class="flex justify-between gap-4"><dt class="text-[#9AA6C7]">Зона</dt><dd id="summary-zone" class="text-right text-[#EAF0FF]">—</dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-[#9AA6C7]">Дата й час</dt><dd id="summary-datetime" class="text-right text-[#EAF0FF]">—</dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-[#9AA6C7]">Тривалість</dt><dd id="summary-duration" class="text-right text-[#EAF0FF]">—</dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-[#9AA6C7]">Місця</dt><dd id="summary-seats" class="text-right text-[#EAF0FF]">—</dd></div>
+                  <div><dt class="mb-1 text-[#9AA6C7]">Характеристики ПК</dt><dd id="summary-pc" class="text-[#EAF0FF]">—</dd></div>
+                  <div><dt class="mb-1 text-[#9AA6C7]">Послуги з бару</dt><dd id="summary-services" class="text-[#EAF0FF]">Не обрано</dd></div>
+                  <div class="flex justify-between gap-4"><dt class="text-[#9AA6C7]">Оплата</dt><dd id="summary-payment" class="text-right text-[#EAF0FF]">На ресепшені</dd></div>
+                </dl>
+                <dl class="booking-total mt-6">
+                  <dt>Разом:</dt>
+                  <dd><strong id="confirmation-total" aria-live="polite">— грн</strong></dd>
+                </dl>
+                <p id="confirmation-save-error" class="mt-3 hidden text-sm text-[#FF5C7A]" role="alert"></p>
+                <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
+                  <button id="back-to-map" class="flex min-h-12 items-center justify-center rounded-lg border border-[#5A6488] px-5 font-semibold text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button">Назад</button>
+                  <button class="flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="submit">Підтвердити бронювання</button>
+                </div>
+              </aside>
+            </div>
+          </form>
+        </section>
+
+        <section id="booking-success" class="booking-card" aria-labelledby="booking-success-title" hidden>
+          <h2 id="booking-success-title" tabindex="-1" class="text-2xl leading-8 text-[#EAF0FF]">Бронювання прийнято!</h2>
+          <p class="mt-3 text-[#9AA6C7]">Очікуйте, з вами зв’яжуться для підтвердження</p>
+          <p class="mt-6 text-[#EAF0FF]">Номер броні: <strong id="success-booking-number" class="font-['JetBrains_Mono'] text-[#B79BFF]"></strong></p>
+          <dl class="mt-6 space-y-3 rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-4 text-sm md:p-6">
+            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt class="text-[#9AA6C7]">Бронювання</dt><dd id="success-booking-details" class="text-[#EAF0FF]"></dd></div>
+            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt class="text-[#9AA6C7]">Послуги з бару</dt><dd id="success-services" class="text-[#EAF0FF]"></dd></div>
+            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1"><dt class="text-[#9AA6C7]">Разом</dt><dd id="success-total" class="font-['JetBrains_Mono'] text-[#EAF0FF]"></dd></div>
+          </dl>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="#top" class="flex min-h-12 items-center justify-center rounded-lg border border-[#5A6488] px-5 font-semibold text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">На головну</a>
+            <button id="open-booking-cabinet" class="flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button">У кабінет</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <dialog id="booking-cabinet-dialog" class="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-[#5A6488] bg-[#121829] p-6 text-[#EAF0FF] backdrop:bg-black/70 md:p-8" aria-labelledby="booking-cabinet-title">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="booking-cabinet-title" class="text-2xl leading-8">Ваші бронювання</h2>
+        <button id="close-booking-cabinet" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#5A6488] text-xl hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="button" aria-label="Закрити кабінет">×</button>
+      </div>
+      <p id="booking-cabinet-error" class="mt-4 hidden text-sm text-[#FF5C7A]" role="alert"></p>
+      <p id="booking-cabinet-empty" class="mt-4 text-sm text-[#9AA6C7]" hidden>Збережених бронювань поки немає.</p>
+      <ul id="booking-cabinet-list" class="mt-4 space-y-3"></ul>
+    </dialog>
+
+    <section id="bar" class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="bar-title">
+      <header class="mb-8">
+        <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">Бар і відпочинок</p>
+        <h2 id="bar-title" class="text-[#EAF0FF]">Бар та лаунж</h2>
+      </header>
+      <img src="assets/images/bar.webp" alt="Бар і лаунж CyberZone" width="830" height="324" loading="lazy" class="mb-8 h-56 w-full rounded-[20px] object-cover object-right md:object-center">
+      <h3 class="mb-4 text-[#EAF0FF]">Меню бару</h3>
+      <ul class="mb-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="h-40 w-full overflow-hidden rounded-xl">
+              <img src="assets/images/snacks.webp" alt="Снеки" width="824" height="283" loading="lazy" class="h-full w-full object-cover object-right scale-125 origin-right">
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-[#9AA6C7]">Їжа · 180 г</p>
+              <h4 class="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-8 text-[#EAF0FF]">Снеки</h4>
+              <p class="mt-3 font-['JetBrains_Mono'] text-[#EAF0FF]">110 грн</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="h-40 w-full overflow-hidden rounded-xl">
+              <img src="assets/images/lem.webp" alt="Лимонад" width="830" height="286" loading="lazy" class="h-full w-full object-cover object-right scale-125 origin-right">
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-[#9AA6C7]">Напої · 400 мл</p>
+              <h4 class="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-8 text-[#EAF0FF]">Лимонад</h4>
+              <p class="mt-3 font-['JetBrains_Mono'] text-[#EAF0FF]">60 грн</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="h-40 w-full overflow-hidden rounded-xl">
+              <img src="assets/images/energy.webp" alt="Енергетик" width="832" height="295" loading="lazy" class="h-full w-full object-cover object-right scale-125 origin-right">
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-[#9AA6C7]">Напої · 250 мл</p>
+              <h4 class="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-8 text-[#EAF0FF]">Енергетик</h4>
+              <p class="mt-3 font-['JetBrains_Mono'] text-[#EAF0FF]">85 грн</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="h-full overflow-hidden rounded-xl border border-[#5A6488] bg-[#121829] transition-colors hover:border-[#B79BFF]">
+            <div class="h-40 w-full overflow-hidden rounded-xl">
+              <img src="assets/images/brown.webp" alt="Брауні" width="832" height="308" loading="lazy" class="h-full w-full object-cover object-right scale-125 origin-right">
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-[#9AA6C7]">Десерти · 90 г</p>
+              <h4 class="mt-1 font-[family-name:var(--font-heading)] text-2xl font-bold leading-8 text-[#EAF0FF]">Брауні</h4>
+              <p class="mt-3 font-['JetBrains_Mono'] text-[#EAF0FF]">70 грн</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <div class="grid gap-8 rounded-2xl border border-[#5A6488] bg-[#121829] p-6 md:grid-cols-2 md:items-center md:p-8">
+        <div>
+          <h3 class="mb-4 text-[#EAF0FF]">Лаунж для компанії</h3>
+          <ul class="space-y-2 text-sm leading-6 text-[#9AA6C7]">
+            <li>До 8 гостей</li>
+            <li>Мінімум 2 год</li>
+            <li>День: <span class="font-['JetBrains_Mono']">600 грн/год</span></li>
+            <li>Ніч: <span class="font-['JetBrains_Mono']">2 500 грн</span> (23:00–08:00)</li>
+          </ul>
+        </div>
+        <a href="#calculator" class="flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати лаунж</a>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1200px] px-4 py-16" aria-labelledby="about-title">
+      <div class="w-full rounded-2xl border border-[#5A6488] bg-[#121829] p-6 md:p-8">
+        <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">Про клуб</p>
+        <h2 id="about-title" class="mb-4 text-[#EAF0FF]">Чому саме ми</h2>
+        <div class="lg:columns-2 lg:gap-8">
+          <p class="mb-4 break-inside-avoid font-['Inter'] text-base leading-7 text-[#9AA6C7]">Одного разу ми втомилися від традиційних комп’ютерних клубів. Від застарілих моніторів із низькою частотою, несподіваного осідання FPS у вирішальний момент та незручної посадки друзів у різних кутках залу. Найбільше дратувала необхідність телефонувати адміністратору й сподіватися, що обране ПК справді вільне.</p>
+          <p class="mb-4 break-inside-avoid font-['Inter'] text-base leading-7 text-[#9AA6C7]">Ми створили CyberZone як відповідь на ці болі. Тут немає прихованих тарифів — калькулятор одразу показує підсумкову вартість сесії. Жодної невизначеності: інтерактивна карта залу показує статус місць у реальному часі, а smart-фільтр підбирає ПК за потрібним GPU чи Гц.</p>
+          <p class="mb-4 break-inside-avoid font-['Inter'] text-base leading-7 text-[#9AA6C7]">Ми гарантуємо до 360 Гц на моніторах, відеокарти RTX 40-ї серії та топову периферію. А для відпочинку компанією розробили зручні Lounge-зони з PS5 і можливістю передзамовлення з бару безпосередньо до сесії.</p>
+          <p class="mb-4 break-inside-avoid font-['Inter'] text-base leading-7 text-[#9AA6C7]">CyberZone — це простір, де ти повністю контролюєш свій ігровий час. Бронюй місце за 30 секунд та грай без компромісів.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="testimonials-title">
+      <header class="mb-8">
+        <h2 id="testimonials-title" class="text-[#EAF0FF]">Відгуки гравців</h2>
+      </header>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="rounded-xl border border-[#5A6488] bg-[#121829] p-6">
+          <div class="mb-3 flex items-center justify-between gap-4">
+            <h3 class="text-[#EAF0FF]">Марія</h3>
+            <p class="text-sm text-[#B79BFF]" aria-label="Оцінка: 5 з 5">5/5</p>
+          </div>
+          <blockquote class="leading-6 text-[#EAF0FF]">«У Pro плавна картинка, зручно грати разом із командою.»</blockquote>
+        </article>
+        <article class="rounded-xl border border-[#5A6488] bg-[#121829] p-6">
+          <div class="mb-3 flex items-center justify-between gap-4">
+            <h3 class="text-[#EAF0FF]">Андрій</h3>
+            <p class="text-sm text-[#B79BFF]" aria-label="Оцінка: 5 з 5">5/5</p>
+          </div>
+          <blockquote class="leading-6 text-[#EAF0FF]">«Обрав місця заздалегідь і одразу бачив повну ціну.»</blockquote>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-space tournament-section" id="tournament" aria-labelledby="tournament-title">
+      <div class="container tournament-card">
+        <div class="tournament-content">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">04 / Час виходити на арену</p>
+          <p class="tournament-label"><span class="live-dot" aria-hidden="true"></span> Відкрито реєстрацію</p>
+          <h2 id="tournament-title">Турнір з CS2 вже близько</h2>
+          <p class="tournament-description">Збери команду, покажи свій рівень і змагайся за головний приз.</p>
+          <dl class="tournament-details">
+            <div>
+              <dt class="detail-label">Дата турніру</dt>
+              <dd><time datetime="2026-11-07">07.11.2026</time></dd>
+            </div>
+            <div>
+              <dt class="detail-label">Призовий фонд</dt>
+              <dd><strong>50 000 грн</strong></dd>
+            </div>
+          </dl>
+          <a class="button min-h-12 bg-[#7B2FFF] active:bg-[#7B2FFF] hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="#tournaments-list">Дізнатися про участь <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="tournament-visual" aria-hidden="true">
+          <span class="tournament-mark">CS<span>2</span></span>
+          <span class="tournament-glow"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tournaments-list" class="section-space" aria-labelledby="tournaments-list-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">Календар подій</p>
+          <h2 id="tournaments-list-title" class="text-[#EAF0FF]">Календар турнірів</h2>
+        </header>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <article class="flex h-full flex-col rounded-xl border border-[#5A6488] bg-[#121829] p-6 transition-colors hover:border-[#B79BFF]">
+            <div class="mb-4 flex items-center gap-3"><i class="fa-solid fa-crosshairs text-2xl text-[#B79BFF]" aria-hidden="true"></i><h3 class="text-[#EAF0FF]">CS2 Open Cup</h3></div>
+            <p class="mb-4 text-sm text-[#9AA6C7]">Counter-Strike 2</p>
+            <dl class="mb-6 grid grid-cols-2 gap-3 text-sm">
+              <div><dt class="text-[#9AA6C7]">Дата</dt><dd><time datetime="2026-11-07">07.11.2026</time></dd></div>
+              <div><dt class="text-[#9AA6C7]">Формат</dt><dd>5×5</dd></div>
+              <div class="col-span-2"><dt class="text-[#9AA6C7]">Призовий фонд</dt><dd class="font-['JetBrains_Mono']">50 000 грн</dd></div>
+            </dl>
+            <button type="button" data-tournament-open data-tournament-name="CS2 Open Cup" aria-label="Взяти участь у турнірі CS2 Open Cup" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
+          </article>
+          <article class="flex h-full flex-col rounded-xl border border-[#5A6488] bg-[#121829] p-6 transition-colors hover:border-[#B79BFF]">
+            <div class="mb-4 flex items-center gap-3"><i class="fa-solid fa-chess-knight text-2xl text-[#B79BFF]" aria-hidden="true"></i><h3 class="text-[#EAF0FF]">Dota 2 Night Cup</h3></div>
+            <p class="mb-4 text-sm text-[#9AA6C7]">Dota 2</p>
+            <dl class="mb-6 grid grid-cols-2 gap-3 text-sm">
+              <div><dt class="text-[#9AA6C7]">Дата</dt><dd><time datetime="2026-11-20">20.11.2026</time></dd></div>
+              <div><dt class="text-[#9AA6C7]">Формат</dt><dd>5×5</dd></div>
+              <div class="col-span-2"><dt class="text-[#9AA6C7]">Призовий фонд</dt><dd class="font-['JetBrains_Mono']">30 000 грн</dd></div>
+            </dl>
+            <button type="button" data-tournament-open data-tournament-name="Dota 2 Night Cup" aria-label="Взяти участь у турнірі Dota 2 Night Cup" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
+          </article>
+          <article class="flex h-full flex-col rounded-xl border border-[#5A6488] bg-[#121829] p-6 transition-colors hover:border-[#B79BFF]">
+            <div class="mb-4 flex items-center gap-3"><i class="fa-solid fa-futbol text-2xl text-[#B79BFF]" aria-hidden="true"></i><h3 class="text-[#EAF0FF]">FC 26 Duo Cup</h3></div>
+            <p class="mb-4 text-sm text-[#9AA6C7]">EA SPORTS FC 26</p>
+            <dl class="mb-6 grid grid-cols-2 gap-3 text-sm">
+              <div><dt class="text-[#9AA6C7]">Дата</dt><dd><time datetime="2026-11-28">28.11.2026</time></dd></div>
+              <div><dt class="text-[#9AA6C7]">Формат</dt><dd>2×2</dd></div>
+              <div class="col-span-2"><dt class="text-[#9AA6C7]">Призовий фонд</dt><dd class="font-['JetBrains_Mono']">10 000 грн</dd></div>
+            </dl>
+            <button type="button" data-tournament-open data-tournament-name="FC 26 Duo Cup" aria-label="Взяти участь у турнірі FC 26 Duo Cup" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
+          </article>
+          <article class="flex h-full flex-col rounded-xl border border-[#5A6488] bg-[#121829] p-6 transition-colors hover:border-[#B79BFF]">
+            <div class="mb-4 flex items-center gap-3"><i class="fa-solid fa-bullseye text-2xl text-[#B79BFF]" aria-hidden="true"></i><h3 class="text-[#EAF0FF]">Valorant Arena</h3></div>
+            <p class="mb-4 text-sm text-[#9AA6C7]">Valorant</p>
+            <dl class="mb-6 grid grid-cols-2 gap-3 text-sm">
+              <div><dt class="text-[#9AA6C7]">Дата</dt><dd><time datetime="2026-12-05">05.12.2026</time></dd></div>
+              <div><dt class="text-[#9AA6C7]">Формат</dt><dd>5×5</dd></div>
+              <div class="col-span-2"><dt class="text-[#9AA6C7]">Призовий фонд</dt><dd class="font-['JetBrains_Mono']">25 000 грн</dd></div>
+            </dl>
+            <button type="button" data-tournament-open data-tournament-name="Valorant Arena" aria-label="Взяти участь у турнірі Valorant Arena" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
+          </article>
+          <article class="flex h-full flex-col rounded-xl border border-[#5A6488] bg-[#121829] p-6 transition-colors hover:border-[#B79BFF]">
+            <div class="mb-4 flex items-center gap-3"><i class="fa-solid fa-car text-2xl text-[#B79BFF]" aria-hidden="true"></i><h3 class="text-[#EAF0FF]">Rocket League 3×3</h3></div>
+            <p class="mb-4 text-sm text-[#9AA6C7]">Rocket League</p>
+            <dl class="mb-6 grid grid-cols-2 gap-3 text-sm">
+              <div><dt class="text-[#9AA6C7]">Дата</dt><dd><time datetime="2026-12-12">12.12.2026</time></dd></div>
+              <div><dt class="text-[#9AA6C7]">Формат</dt><dd>3×3</dd></div>
+              <div class="col-span-2"><dt class="text-[#9AA6C7]">Призовий фонд</dt><dd class="font-['JetBrains_Mono']">15 000 грн</dd></div>
+            </dl>
+            <button type="button" data-tournament-open data-tournament-name="Rocket League 3×3" aria-label="Взяти участь у турнірі Rocket League 3×3" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
+          </article>
+          <article class="flex h-full flex-col rounded-xl border border-[#5A6488] bg-[#121829] p-6 transition-colors hover:border-[#B79BFF]">
+            <div class="mb-4 flex items-center gap-3"><i class="fa-solid fa-bolt text-2xl text-[#B79BFF]" aria-hidden="true"></i><h3 class="text-[#EAF0FF]">Weekend Quick Match</h3></div>
+            <p class="mb-4 text-sm text-[#9AA6C7]">Counter-Strike 2</p>
+            <dl class="mb-6 grid grid-cols-2 gap-3 text-sm">
+              <div><dt class="text-[#9AA6C7]">Дата</dt><dd><time datetime="2026-12-19">19.12.2026</time></dd></div>
+              <div><dt class="text-[#9AA6C7]">Формат</dt><dd>5×5</dd></div>
+              <div class="col-span-2"><dt class="text-[#9AA6C7]">Призовий фонд</dt><dd class="font-['JetBrains_Mono']">5 000 грн</dd></div>
+            </dl>
+            <button type="button" data-tournament-open data-tournament-name="Weekend Quick Match" aria-label="Взяти участь у турнірі Weekend Quick Match" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
+          </article>
+        </div>
+        <p class="mt-6 text-xs text-[#9AA6C7]">Демо-дані: назви, дати та призи вигадані для навчального проєкту</p>
+      </div>
+    </section>
+
+    <dialog id="tournament-registration-dialog" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl border border-[#5A6488] bg-[#121829] p-6 text-[#EAF0FF] backdrop:bg-black/70 md:p-8" aria-labelledby="tournament-dialog-title">
+      <div class="mb-4 flex items-start justify-between gap-4">
+        <h2 id="tournament-dialog-title" class="text-2xl leading-8">Реєстрація на турнір</h2>
+        <button id="close-tournament-dialog" type="button" aria-label="Закрити реєстрацію" class="flex min-h-11 min-w-11 items-center justify-center rounded-md text-2xl text-[#9AA6C7] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">×</button>
+      </div>
+      <form id="tournament-registration-form" class="space-y-5">
+        <div>
+          <label for="tournament-nickname" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Нікнейм</label>
+          <input id="tournament-nickname" name="nickname" type="text" autocomplete="nickname" required class="block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF]">
+        </div>
+        <div>
+          <label for="tournament-name" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Ім’я</label>
+          <input id="tournament-name" name="name" type="text" autocomplete="given-name" required class="block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF]">
+        </div>
+        <div>
+          <label for="tournament-team" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Команда <span class="font-normal text-[#9AA6C7]">(необов’язково)</span></label>
+          <input id="tournament-team" name="team" type="text" class="block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF]">
+        </div>
+        <div>
+          <label for="tournament-phone" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Телефон</label>
+          <input id="tournament-phone" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]" name="phone" type="tel" autocomplete="tel" required pattern="\+380[0-9]{9}" placeholder="+380 XX XXX XX XX" aria-describedby="tournament-phone-error">
+          <p id="tournament-phone-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Введіть номер у форматі +380 XX XXX XX XX</span></p>
+        </div>
+        <p id="tournament-form-error" class="hidden rounded-lg bg-[#FFB020]/10 p-3 text-sm text-[#FFB020]" role="alert"></p>
+        <button type="submit" class="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Надіслати заявку</button>
+      </form>
+      <p id="tournament-success" tabindex="-1" class="rounded-lg border border-[#3DDC97] bg-[#3DDC97]/10 p-4 text-[#EAF0FF]" role="status" aria-live="polite" hidden>Заявку прийнято. З вами зв’яжуться</p>
+    </dialog>
+
+    <section class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="media-title">
+      <header class="mb-8">
+        <h2 id="media-title" class="text-[#EAF0FF]">Відео про клуб</h2>
+      </header>
+      <figure class="mx-auto w-full">
+        <iframe
+          class="mx-auto block aspect-video w-full max-w-[var(--video-max-width)] rounded-[var(--video-radius)] shadow-lg"
+          src="https://www.youtube-nocookie.com/embed/SmnqsdeHFT0?si=BxOqVERghu7iP-pF"
+          title="Грай у Dota 2 та інші ігри у CyberZone"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+        <figcaption class="mt-3 text-center text-sm text-[#9AA6C7]">Атмосфера CyberZone</figcaption>
+      </figure>
+    </section>
+
+    <section class="section-space section-muted" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <header class="section-heading faq-heading">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">05 / FAQ</p>
+          <h2 id="faq-title">Відповідаємо до початку гри</h2>
+          <p>Зібрали відповіді на найпопулярніші запитання.</p>
+        </header>
+        <ul class="faq-list">
+          <li>
+            <details class="faq-item">
+              <summary class="min-h-11 py-2 transition-colors hover:text-[#B79BFF]">Як забронювати місце?</summary>
+              <p>Обери зону, дату й тривалість у формі бронювання та перейди до наступного кроку.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item">
+              <summary class="min-h-11 py-2 transition-colors hover:text-[#B79BFF]">Чи можна прийти без бронювання?</summary>
+              <p>Так, якщо є вільні місця. Щоб гарантовано грати у зручний час, радимо забронювати заздалегідь.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item">
+              <summary class="min-h-11 py-2 transition-colors hover:text-[#B79BFF]">Чим відрізняються ігрові зони?</summary>
+              <p>Зони мають різні конфігурації, обладнання та формати гри. Деталі вказані в картках зон.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item">
+              <summary class="min-h-11 py-2 transition-colors hover:text-[#B79BFF]">Чи можна грати командою?</summary>
+              <p>Так. Для гри з друзями обирайте відповідну кількість місць або бронюйте Lounge для компанії.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item">
+              <summary class="min-h-11 py-2 transition-colors hover:text-[#B79BFF]">Як записатися на турнір CS2?</summary>
+              <p>Скористайтеся посиланням в анонсі турніру або зверніться до нас за контактами.</p>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacts" class="bg-[#0A0E1A]" aria-labelledby="contacts-title">
+      <div class="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-4 py-16 lg:grid-cols-2">
+        <header>
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">На зв’язку</p>
+          <h2 id="contacts-title" class="mb-4 text-[#EAF0FF]">Лишились питання?</h2>
+          <p class="text-base text-[#9AA6C7]">Допоможемо обрати зону, зібрати команду або організувати вечір у лаунжі.</p>
+        </header>
+
+        <address class="not-italic">
+          <dl class="border-t border-[#5A6488]">
+            <div class="grid gap-1 border-b border-[#5A6488] py-4">
+              <dt class="text-xs font-medium text-[#9AA6C7]">Адреса</dt>
+              <dd class="flex items-center gap-3 text-sm leading-5 text-[#EAF0FF]">
+                <i class="fa-solid fa-location-dot text-xl text-[#B79BFF]" aria-hidden="true"></i>
+                <span>Дніпро, вулиця Королеви Єлизавети 2</span>
+              </dd>
+            </div>
+
+            <div class="grid gap-1 border-b border-[#5A6488] py-4">
+              <dt class="text-xs font-medium text-[#9AA6C7]">Телефон</dt>
+              <dd>
+                <a class="flex min-h-11 items-center gap-3 text-sm leading-5 text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="tel:+380662224545">
+                  <i class="fa-solid fa-phone text-xl" aria-hidden="true"></i>
+                  <span>+380 66 222 45 45</span>
+                </a>
+              </dd>
+            </div>
+
+            <div class="grid gap-1 border-b border-[#5A6488] py-4">
+              <dt class="text-xs font-medium text-[#9AA6C7]">Telegram</dt>
+              <dd>
+                <a class="flex min-h-11 items-center gap-3 text-sm leading-5 text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="https://t.me/cyberzone">
+                  <i class="fa-solid fa-paper-plane text-xl" aria-hidden="true"></i>
+                  <span>@cyberzone</span>
+                </a>
+              </dd>
+            </div>
+
+            <div class="grid gap-1 border-b border-[#5A6488] py-4">
+              <dt class="text-xs font-medium text-[#9AA6C7]">Бар</dt>
+              <dd class="text-sm leading-5 text-[#EAF0FF]"><a href="#bar" class="min-h-11 inline-flex items-center text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Меню та умови лаунжу</a></dd>
+            </div>
+          </dl>
+          <figure class="contact-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2645.4914205359646!2d35.04759687671658!3d48.46628687128207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40dbe2c29f56ffa3%3A0xdf331edc6eb72ea2!2z0LLRg9C7LtCa0L7RgNC-0LvQtdCy0Lgg0ITQu9C40LfQsNCy0LXRgtC4INCG0IYsIDIsINCU0L3RltC_0YDQviwg0JTQvdGW0L_RgNC-0L_QtdGC0YDQvtCy0YHRjNC60LAg0L7QsdC70LDRgdGC0YwsIDQ5MDAw!5e0!3m2!1suk!2sua!4v1794961555901!5m2!1suk!2sua"
+              title="Карта розташування CyberZone у Дніпрі"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+            <figcaption class="sr-only">CyberZone: Дніпро, вулиця Королеви Єлизавети, 2.</figcaption>
+          </figure>
+        </address>
+      </div>
+    </section>
+    <section id="account" class="section-space" aria-labelledby="account-title">
+      <div class="container">
+        <header class="section-heading">
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-[#B79BFF]">CyberZone</p>
+          <h2 id="account-title" class="text-[#EAF0FF]">Особистий кабінет</h2>
+        </header>
+
+        <div id="account-login-required" class="booking-card">
+          <p class="text-[#9AA6C7]">Увійдіть, щоб побачити кабінет</p>
+          <button type="button" data-open-login class="flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Увійти</button>
+        </div>
+        <p id="account-session-error" class="mt-4 text-sm text-[#FF5C7A]" role="alert" hidden>Не вдалося прочитати дані входу. Увійдіть ще раз.</p>
+
+        <div id="account-content" class="space-y-8" hidden>
+          <h3 id="account-greeting" class="text-[#EAF0FF]"></h3>
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <section class="booking-card" aria-labelledby="account-profile-title">
+              <h3 id="account-profile-title" class="mb-4 text-[#EAF0FF]">Профіль</h3>
+              <dl class="space-y-3">
+                <div class="flex flex-wrap justify-between gap-2"><dt class="text-[#9AA6C7]">Ім’я</dt><dd id="account-first-name" class="text-right text-[#EAF0FF]"></dd></div>
+                <div class="flex flex-wrap justify-between gap-2"><dt class="text-[#9AA6C7]">Прізвище</dt><dd id="account-last-name" class="text-right text-[#EAF0FF]"></dd></div>
+                <div class="flex flex-wrap justify-between gap-2"><dt class="text-[#9AA6C7]">Телефон</dt><dd id="account-phone" class="text-right text-[#EAF0FF]"></dd></div>
+              </dl>
+            </section>
+
+            <section class="booking-card" aria-labelledby="account-balance-title">
+              <h3 id="account-balance-title" class="mb-4 text-[#EAF0FF]">Баланс</h3>
+              <p class="font-['JetBrains_Mono'] text-xl font-medium text-[#EAF0FF]">0 грн</p>
+              <p class="mt-2 text-sm text-[#9AA6C7]">Бонуси: 0 б</p>
+              <button id="top-up-balance" type="button" class="mt-5 flex min-h-12 items-center justify-center rounded-lg border border-[#5A6488] px-5 font-semibold text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Поповнити баланс</button>
+              <p id="top-up-message" class="mt-3 text-sm text-[#9AA6C7]" role="status" aria-live="polite" hidden>У демо-версії поповнення недоступне</p>
+            </section>
+          </div>
+
+          <section class="booking-card" aria-labelledby="nearest-booking-title">
+            <h3 id="nearest-booking-title" class="mb-4 text-[#EAF0FF]">Найближче бронювання</h3>
+            <div id="nearest-booking-content" hidden>
+              <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div><dt class="text-sm text-[#9AA6C7]">Зона</dt><dd id="nearest-zone" class="mt-1 text-[#EAF0FF]"></dd></div>
+                <div><dt class="text-sm text-[#9AA6C7]">Дата й час</dt><dd id="nearest-datetime" class="mt-1 text-[#EAF0FF]"></dd></div>
+                <div><dt class="text-sm text-[#9AA6C7]">Місця</dt><dd id="nearest-places" class="mt-1 text-[#EAF0FF]"></dd></div>
+                <div><dt class="text-sm text-[#9AA6C7]">Сума</dt><dd id="nearest-sum" class="mt-1 font-['JetBrains_Mono'] text-[#EAF0FF]"></dd></div>
+                <div class="sm:col-span-2"><dt class="text-sm text-[#9AA6C7]">Статус</dt><dd id="nearest-status" class="mt-1 text-[#EAF0FF]"></dd></div>
+              </dl>
+              <a id="book-again" href="#booking-form" class="mt-6 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати знову</a>
+            </div>
+            <div id="nearest-booking-empty" hidden>
+              <p class="text-[#9AA6C7]">Бронювань поки немає</p>
+              <a href="#booking-form" class="mt-4 inline-flex min-h-12 items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Забронювати</a>
+            </div>
+            <p id="nearest-booking-error" class="text-sm text-[#FF5C7A]" role="alert" hidden>Не вдалося завантажити бронювання.</p>
+          </section>
+
+          <section class="booking-card" aria-labelledby="booking-history-title">
+            <h3 id="booking-history-title" class="mb-4 text-[#EAF0FF]">Історія бронювань</h3>
+            <p id="booking-history-empty" class="text-[#9AA6C7]" hidden>Бронювань поки немає</p>
+            <p id="booking-history-error" class="text-sm text-[#FF5C7A]" role="alert" hidden>Не вдалося завантажити історію бронювань.</p>
+            <ul id="booking-history" class="space-y-4"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#5A6488] bg-[#121829]">
+    <div class="mx-auto max-w-[1200px] px-4">
+      <div class="flex min-h-[104px] flex-col items-start justify-between gap-6 py-6 md:flex-row md:items-center">
+        <a
+          class="flex min-h-11 items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+          href="#top"
+          aria-label="CyberZone — на початок сторінки"
+        >
+          <img src="assets/images/logo.svg" alt="" width="40" height="40" loading="lazy">
+          <span class="font-['Space_Grotesk',sans-serif] text-xl font-bold text-[#EAF0FF]">CyberZone</span>
+        </a>
+
+        <nav aria-label="Навігація у підвалі">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            <li><a class="flex min-h-11 items-center text-sm font-medium text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="#zones">Зони</a></li>
+            <li><a class="flex min-h-11 items-center text-sm font-medium text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="#calculator">Бронювання</a></li>
+            <li><a class="flex min-h-11 items-center text-sm font-medium text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="#bar">Бар</a></li>
+            <li><a class="flex min-h-11 items-center text-sm font-medium text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="#tournaments-list">Турніри</a></li>
+            <li><a class="flex min-h-11 items-center text-sm font-medium text-[#EAF0FF] transition-colors hover:text-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" href="#contacts">Контакти</a></li>
+          </ul>
+        </nav>
+
+        <a
+          class="flex min-h-11 items-center text-sm font-semibold text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+          href="#contacts"
+        >Контакти клубу</a>
+      </div>
+
+      <div class="flex min-h-[60px] flex-col items-center justify-center gap-1 border-t border-[#5A6488] py-3 text-sm text-[#9AA6C7] md:flex-row md:justify-between">
+        <p>© 2026 CyberZone. Усі права захищені.</p>
+        <p>Дніпро, Україна</p>
+      </div>
+    </div>
+  </footer>
+  <dialog
+    id="login-dialog"
+    aria-labelledby="login-title"
+    class="w-[calc(100%-2rem)] max-w-md rounded-xl border border-[#5A6488] bg-[#121829] p-6 text-[#EAF0FF] backdrop:bg-black/70 md:p-8"
+  >
+    <div class="flex justify-end">
+      <button
+        type="button"
+        data-close-login
+        aria-label="Закрити вікно входу"
+        class="flex min-h-11 min-w-11 items-center justify-center rounded-md text-2xl text-[#9AA6C7] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+      >×</button>
+    </div>
+    <div data-login-view>
+      <h2 id="login-title" class="mb-6 text-3xl leading-10">Вхід</h2>
+      <form id="login-form" class="space-y-5">
+        <div>
+          <label for="login-phone" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Телефон</label>
+          <input id="login-phone" name="phone" type="tel" autocomplete="tel" required pattern="\+380[0-9]{9}" placeholder="+380 XX XXX XX XX" aria-describedby="login-phone-error" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]">
+          <p id="login-phone-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Введіть номер у форматі +380 XX XXX XX XX</span></p>
+        </div>
+        <div>
+          <label for="login-password" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Пароль</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder=" " aria-describedby="login-password-error" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]">
+          <p id="login-password-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Пароль має містити щонайменше 8 символів</span></p>
+        </div>
+        <p data-login-error role="alert" class="hidden items-start gap-2 rounded-lg bg-[#FFB020]/10 p-3 text-sm text-[#FFB020]"><span aria-hidden="true">⚠</span><span>Акаунт із таким номером не знайдено. Створіть акаунт</span></p>
+        <button type="submit" class="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#8A4DFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Увійти</button>
+      </form>
+      <p class="mt-6 text-center text-sm text-[#9AA6C7]">Немає акаунта? <button type="button" data-show-register class="ml-1 min-h-11 rounded-md px-1 font-semibold text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Зареєструватися</button></p>
+    </div>
+
+    <div data-register-view class="hidden">
+      <h2 id="register-title" class="mb-6 text-3xl leading-10">Створити акаунт</h2>
+      <form id="register-form" class="space-y-5">
+        <div>
+          <label for="register-first-name" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Ім’я</label>
+          <input id="register-first-name" name="firstName" type="text" autocomplete="given-name" required placeholder=" " aria-describedby="register-first-name-error" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]">
+          <p id="register-first-name-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Введіть ім’я</span></p>
+        </div>
+        <div>
+          <label for="register-last-name" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Прізвище</label>
+          <input id="register-last-name" name="lastName" type="text" autocomplete="family-name" required placeholder=" " aria-describedby="register-last-name-error" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]">
+          <p id="register-last-name-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Введіть прізвище</span></p>
+        </div>
+        <div>
+          <label for="register-phone" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Телефон</label>
+          <input id="register-phone" name="phone" type="tel" autocomplete="tel" required pattern="\+380[0-9]{9}" placeholder="+380 XX XXX XX XX" aria-describedby="register-phone-error" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]">
+          <p id="register-phone-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Введіть номер у форматі +380 XX XXX XX XX</span></p>
+        </div>
+        <div>
+          <label for="register-password" class="mb-2 block text-sm font-medium text-[#EAF0FF]">Пароль</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder=" " aria-describedby="register-password-error" class="peer block min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-base text-[#EAF0FF] placeholder:text-[#9AA6C7] focus:border-[#00E5FF] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#00E5FF] [&:not(:placeholder-shown):invalid]:border-[#FF5C7A]">
+          <p id="register-password-error" class="mt-2 hidden items-start gap-2 text-sm leading-5 text-[#FF5C7A] peer-[&:not(:placeholder-shown):invalid]:flex"><span aria-hidden="true">⚠</span><span>Пароль має містити щонайменше 8 символів</span></p>
+        </div>
+        <button type="submit" class="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-4 py-3 font-semibold text-white transition-colors hover:bg-[#8A4DFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Створити акаунт</button>
+      </form>
+      <p class="mt-6 text-center text-sm text-[#9AA6C7]">Уже є акаунт? <button type="button" data-show-login class="ml-1 min-h-11 rounded-md px-1 font-semibold text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Увійти</button></p>
+    </div>
+  </dialog>
+  <script src="js/login.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/tournaments.js" defer></script>
+</body>
+</html>
