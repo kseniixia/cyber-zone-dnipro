@@ -14,7 +14,8 @@ HTML5, CSS3, JavaScript.
 
 ## Демо
 - GitHub Pages: https://kseniixia.github.io/cyber-zone-dnipro/ 
-- Netlify: https://cyber-zone-dnipro.netlify.app/ 
+- Netlify: https://cyber-zone-dnipro.netlify.app/
+- Vercel: https://cyber-zone-dnipro.vercel.app/
 
 ## Автор
 Овсянникова Ксенія Андріївна
