@@ -46,6 +46,9 @@
           <li>
             <a href="#tournaments-list" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Турніри</a>
           </li>
+          <li>
+            <a href="#feedback" class="flex min-h-11 items-center transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Питання</a>
+          </li>
         </ul>
       </nav>
 
@@ -958,9 +961,6 @@
             </dl>
             <button type="button" data-tournament-open data-tournament-name="Weekend Quick Match" aria-label="Взяти участь у турнірі Weekend Quick Match" class="mt-auto flex min-h-12 w-full items-center justify-center rounded-lg bg-[#7B2FFF] px-5 font-semibold text-white transition-colors hover:bg-[#8A4DFF] hover:text-white focus-visible:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Взяти участь</button>
           </article>
-        </div>
-        <p class="mt-6 text-xs text-[#9AA6C7]">Демо-дані: назви, дати та призи вигадані для навчального проєкту</p>
-      </div>
     </section>
 
     <dialog id="tournament-registration-dialog" class="m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-xl border border-[#5A6488] bg-[#121829] p-6 text-[#EAF0FF] backdrop:bg-black/70 md:p-8" aria-labelledby="tournament-dialog-title">
@@ -997,14 +997,16 @@
         <h2 id="media-title" class="text-[#EAF0FF]">Відео про клуб</h2>
       </header>
       <figure class="mx-auto w-full">
-        <iframe
-          class="mx-auto block aspect-video w-full max-w-[var(--video-max-width)] rounded-[var(--video-radius)] shadow-lg"
-          src="https://www.youtube-nocookie.com/embed/SmnqsdeHFT0?si=BxOqVERghu7iP-pF"
-          title="Грай у Dota 2 та інші ігри у CyberZone"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen></iframe>
+        <div class="relative mx-auto aspect-video w-full max-w-[var(--video-max-width)] overflow-hidden rounded-[var(--video-radius)] shadow-lg">
+          <iframe
+            class="absolute inset-0 h-full w-full"
+            src="https://www.youtube-nocookie.com/embed/SmnqsdeHFT0?si=BxOqVERghu7iP-pF"
+            title="Грай у Dota 2 та інші ігри у CyberZone"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
         <figcaption class="mt-3 text-center text-sm text-[#9AA6C7]">Атмосфера CyberZone</figcaption>
       </figure>
     </section>
@@ -1094,8 +1096,9 @@
               <dd class="text-sm leading-5 text-[#EAF0FF]"><a href="#bar" class="min-h-11 inline-flex items-center text-[#B79BFF] transition-colors hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]">Меню та умови лаунжу</a></dd>
             </div>
           </dl>
-          <figure class="contact-map">
+          <figure class="contact-map relative w-full aspect-[4/3] overflow-hidden">
             <iframe
+              class="absolute inset-0 h-full w-full"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2645.4914205359646!2d35.04759687671658!3d48.46628687128207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40dbe2c29f56ffa3%3A0xdf331edc6eb72ea2!2z0LLRg9C7LtCa0L7RgNC-0LvQtdCy0Lgg0ITQu9C40LfQsNCy0LXRgtC4INCG0IYsIDIsINCU0L3RltC_0YDQviwg0JTQvdGW0L_RgNC-0L_QtdGC0YDQvtCy0YHRjNC60LAg0L7QsdC70LDRgdGC0YwsIDQ5MDAw!5e0!3m2!1suk!2sua!4v1794961555901!5m2!1suk!2sua"
               title="Карта розташування CyberZone у Дніпрі"
               loading="lazy"
@@ -1168,7 +1171,130 @@
         </div>
       </div>
     </section>
+  <section id="feedback" aria-labelledby="feedback-title" class="bg-[#0A0E1A] px-4 py-16">
+    <div class="mx-auto max-w-[1200px]">
+      <header class="mx-auto max-w-2xl px-4 sm:px-6">
+        <h2 id="feedback-title" class="text-3xl font-bold text-[#EAF0FF]">Залишились питання?</h2>
+        <p class="mt-2 text-[#9AA6C7]">Напишіть нам, і ми відповімо найближчим часом.</p>
+      </header>
+<form id="feedbackForm" aria-labelledby="feedback-title" novalidate action="#" method="post" class="mx-auto my-12 w-full max-w-2xl space-y-6 rounded-xl border border-[#5A6488] bg-[#121829] p-4 text-[#EAF0FF] shadow-xl sm:p-6">
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div>
+      <label for="username" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+        Ім’я <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id="username"
+        name="name"
+        type="text"
+        autocomplete="name"
+        aria-required="true"
+        aria-describedby="username-error"
+        class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors placeholder:text-[#9AA6C7] hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40 data-[validation-state=error]:border-[#FF5C7A] data-[validation-state=success]:border-[#3DDC97] focus-visible:data-[validation-state=error]:border-[#FF5C7A] focus-visible:data-[validation-state=success]:border-[#3DDC97]"
+      />
+      <p id="username-error" class="mt-1 hidden text-sm text-[#FF5C7A]" aria-live="polite"></p>
+    </div>
+
+    <div>
+      <label for="email" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+        Емейл <span aria-hidden="true">*</span>
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        aria-required="true"
+        aria-describedby="email-error"
+        class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors placeholder:text-[#9AA6C7] hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40 data-[validation-state=error]:border-[#FF5C7A] data-[validation-state=success]:border-[#3DDC97] focus-visible:data-[validation-state=error]:border-[#FF5C7A] focus-visible:data-[validation-state=success]:border-[#3DDC97]"
+      />
+      <p id="email-error" class="mt-1 hidden text-sm text-[#FF5C7A]" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div>
+    <label for="phone" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+      Телефон <span aria-hidden="true">*</span>
+    </label>
+    <input
+      id="phone"
+      name="phone"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+      placeholder="+380501234567"
+      aria-required="true"
+      aria-describedby="phone-error"
+      class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors placeholder:text-[#9AA6C7] hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40 data-[validation-state=error]:border-[#FF5C7A] data-[validation-state=success]:border-[#3DDC97] focus-visible:data-[validation-state=error]:border-[#FF5C7A] focus-visible:data-[validation-state=success]:border-[#3DDC97]"
+    />
+    <p id="phone-error" class="mt-1 hidden text-sm text-[#FF5C7A]" aria-live="polite"></p>
+  </div>
+
+  <div>
+    <label for="message" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+      Повідомлення <span aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      aria-required="true"
+      aria-describedby="message-error"
+      class="min-h-32 w-full resize-y rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors placeholder:text-[#9AA6C7] hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40 data-[validation-state=error]:border-[#FF5C7A] data-[validation-state=success]:border-[#3DDC97] focus-visible:data-[validation-state=error]:border-[#FF5C7A] focus-visible:data-[validation-state=success]:border-[#3DDC97]"
+    ></textarea>
+    <p id="message-error" class="mt-1 hidden text-sm text-[#FF5C7A]" aria-live="polite"></p>
+  </div>
+
+  <div>
+    <div class="flex flex-wrap items-start gap-3">
+      <input
+        id="agreement"
+        name="consent"
+        type="checkbox"
+        aria-required="true"
+        aria-describedby="agreement-error"
+        class="mt-1 h-5 w-5 shrink-0 rounded border border-[#5A6488] accent-[#00E5FF] transition-colors hover:border-[#B79BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121829] data-[validation-state=error]:border-[#FF5C7A] data-[validation-state=success]:border-[#3DDC97] focus-visible:data-[validation-state=error]:border-[#FF5C7A] focus-visible:data-[validation-state=success]:border-[#3DDC97]"
+      />
+      <label for="agreement" class="cursor-pointer text-sm leading-6 text-[#9AA6C7]">
+        Погоджуюся з політикою конфіденційності
+        <span aria-hidden="true">*</span>
+      </label>
+      <a href="/privacy-policy" class="inline-flex min-h-11 items-center text-sm text-[#B79BFF] underline underline-offset-2 hover:text-[#00E5FF] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]">
+        Переглянути політику
+      </a>
+      <p id="agreement-error" class="hidden w-full text-sm text-[#FF5C7A]" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="text-sm text-[#FF5C7A]">Для роботи демо-форми необхідно увімкнути JavaScript. Дані не надсилаються.</p>
+  </noscript>
+
+  <button
+    type="submit"
+    disabled
+    class="min-h-12 w-full rounded-lg bg-[#7B2FFF] px-6 py-3 font-semibold text-[#EAF0FF] transition-colors hover:bg-[#8A4DFF] active:bg-[#6A1FEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121829] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+  >
+    Надіслати
+  </button>
+</form>
+    </div>
+  </section>
   </main>
+
+<dialog id="successModal" aria-labelledby="successTitle" aria-describedby="successMessage" class="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-[#5A6488] bg-[#121829] p-6 text-[#EAF0FF] shadow-2xl backdrop:bg-[#0A0E1A]/80 sm:p-8">
+  <div class="space-y-5">
+    <h2 id="successTitle" class="text-2xl font-bold text-[#EAF0FF]">Повідомлення готове</h2>
+    <p id="successMessage" class="leading-6 text-[#9AA6C7]">Форма успішно пройшла клієнтську валідацію. Демонстрація успішного надсилання.</p>
+    <button
+      id="closeModal"
+      type="button"
+      class="min-h-12 w-full rounded-lg bg-[#7B2FFF] px-6 py-3 font-semibold text-[#EAF0FF] transition-colors hover:bg-[#8A4DFF] active:bg-[#6A1FEA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121829] sm:w-auto"
+    >
+      Закрити
+    </button>
+  </div>
+</dialog>
 
   <footer class="border-t border-[#5A6488] bg-[#121829]">
     <div class="mx-auto max-w-[1200px] px-4">
@@ -1267,5 +1393,6 @@
   <script src="js/login.js" defer></script>
   <script src="js/account.js" defer></script>
   <script src="js/tournaments.js" defer></script>
+  <script src="js/validation.js" defer></script>
 </body>
 </html>
