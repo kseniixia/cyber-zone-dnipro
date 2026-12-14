@@ -993,3 +993,18 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+      /* Плавна поява lightbox */
+      @keyframes fancybox-fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .fancybox-fadeIn .fancybox__backdrop {
+        animation: fancybox-fade-in 0.35s ease both;
+      }
+      .fancybox-fadeIn .fancybox__content {
+        animation: fancybox-fade-in 0.4s ease both;
+      }
+      .fancybox__caption {
+        text-align: center;
+        font-size: 0.95rem;
+      }

@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -153,7 +155,7 @@
             <span>12 з 50 ПК вільні</span>
           </div>
 
-          <h1 id="hero-title" >CyberZone. Твоя арена. Твій максимальний FPS.</h1>
+          <h1 id="hero-title" >CyberZone. <span id="typed-text">Твоя арена. Твій максимальний FPS. </span></h1>
           <p class="hero-lead">Топове залізо 24/7. Забронюй ПК або Lounge-зону за 30 секунд без дзвінків.</p>
 
           <div class="hero-actions">
@@ -846,28 +848,6 @@
       </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="testimonials-title">
-      <header class="mb-8">
-        <h2 id="testimonials-title" class="text-[#EAF0FF]">Відгуки гравців</h2>
-      </header>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <article class="rounded-xl border border-[#5A6488] bg-[#121829] p-6">
-          <div class="mb-3 flex items-center justify-between gap-4">
-            <h3 class="text-[#EAF0FF]">Марія</h3>
-            <p class="text-sm text-[#B79BFF]" aria-label="Оцінка: 5 з 5">5/5</p>
-          </div>
-          <blockquote class="leading-6 text-[#EAF0FF]">«У Pro плавна картинка, зручно грати разом із командою.»</blockquote>
-        </article>
-        <article class="rounded-xl border border-[#5A6488] bg-[#121829] p-6">
-          <div class="mb-3 flex items-center justify-between gap-4">
-            <h3 class="text-[#EAF0FF]">Андрій</h3>
-            <p class="text-sm text-[#B79BFF]" aria-label="Оцінка: 5 з 5">5/5</p>
-          </div>
-          <blockquote class="leading-6 text-[#EAF0FF]">«Обрав місця заздалегідь і одразу бачив повну ціну.»</blockquote>
-        </article>
-      </div>
-    </section>
-
     <section class="section-space tournament-section" id="tournament" aria-labelledby="tournament-title">
       <div class="container tournament-card">
         <div class="tournament-content">
@@ -1009,6 +989,212 @@
         </div>
         <figcaption class="mt-3 text-center text-sm text-[#9AA6C7]">Атмосфера CyberZone</figcaption>
       </figure>
+    </section>
+
+     <!-- Секція відгуків -->
+    <section class="py-16 px-4 md:py-24" aria-label="Відгуки клієнтів">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4">Відгуки наших гравців</h2>
+          <p class="text-gray-400 text-base md:text-lg">
+            Дізнайтеся, що кажуть про CyberZone ті, хто грає у нас щодня
+          </p>
+        </div>
+
+        <div class="swiper reviews-swiper relative overflow-hidden pb-16">
+          <div class="swiper-wrapper" aria-live="polite">
+            <!-- Слайд 1 -->
+            <div class="swiper-slide h-auto">
+              <article class="bg-[#1a2238] rounded-2xl p-6 md:p-8 h-full flex flex-col border border-white/5">
+                <div class="flex gap-1 mb-4 text-yellow-400" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                </div>
+                <blockquote class="text-gray-300 leading-relaxed mb-6 flex-1">
+                  Найкращий комп’ютерний клуб у Дніпрі! Техніка топова, 240 Гц монітори, пінг стабільний.
+                  Ходжу на CS2 щотижня — відчуття наче граєш на турнірі.
+                </blockquote>
+                <footer class="flex items-center gap-4">
+                  <img
+                    src="https://images.pexels.com/photos/6102841/pexels-photo-6102841.jpeg?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop"
+                    alt="Аватар Дмитра"
+                    class="w-12 h-12 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p class="font-semibold">Дмитро Коваленко</p>
+                    <p class="text-gray-400 text-sm">Постійний гість</p>
+                  </div>
+                </footer>
+              </article>
+            </div>
+            <!-- Слайд 2 -->
+            <div class="swiper-slide h-auto">
+              <article class="bg-[#1a2238] rounded-2xl p-6 md:p-8 h-full flex flex-col border border-white/5">
+                <div class="flex gap-1 mb-4 text-yellow-400" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                </div>
+                <blockquote class="text-gray-300 leading-relaxed mb-6 flex-1">
+                  Грайливо та затишно! Приходжу з подругами на FIFA і Dota 2. Дуже сподобалася зона
+                  з консолями. Персонал уважний, все чисто.
+                </blockquote>
+                <footer class="flex items-center gap-4">
+                  <img
+                    src="https://images.pexels.com/photos/3936894/pexels-photo-3936894.jpeg?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop"
+                    alt="Аватар Аліни"
+                    class="w-12 h-12 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p class="font-semibold">Аліна Шевченко</p>
+                    <p class="text-gray-400 text-sm">Гостя клубу</p>
+                  </div>
+                </footer>
+              </article>
+            </div>
+            <!-- Слайд 3 -->
+            <div class="swiper-slide h-auto">
+              <article class="bg-[#1a2238] rounded-2xl p-6 md:p-8 h-full flex flex-col border border-white/5">
+                <div class="flex gap-1 mb-4 text-yellow-400" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                </div>
+                <blockquote class="text-gray-300 leading-relaxed mb-6 flex-1">
+                  Проводжу тут тренування своєї команди. Обладнання бездоганне, є виділені ПК для турнірів.
+                  Адміністрація завжди йде назустріч із бронюванням.
+                </blockquote>
+                <footer class="flex items-center gap-4">
+                  <img
+                    src="https://images.pexels.com/photos/6942776/pexels-photo-6942776.jpeg?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop"
+                    alt="Аватар Максима"
+                    class="w-12 h-12 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p class="font-semibold">Максим Литвин</p>
+                    <p class="text-gray-400 text-sm">Капітан кіберспортивної команди</p>
+                  </div>
+                </footer>
+              </article>
+            </div>
+            <!-- Слайд 4 -->
+            <div class="swiper-slide h-auto">
+              <article class="bg-[#1a2238] rounded-2xl p-6 md:p-8 h-full flex flex-col border border-white/5">
+                <div class="flex gap-1 mb-4 text-yellow-400" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                </div>
+                <blockquote class="text-gray-300 leading-relaxed mb-6 flex-1">
+                  Ідеальне місце для нічних каток. Зона економ після 23:00 — просто знахідка для студентів.
+                  Швидкий інтернет і комфортні крісла.
+                </blockquote>
+                <footer class="flex items-center gap-4">
+                  <img
+                    src="https://images.pexels.com/photos/16160801/pexels-photo-16160801.jpeg?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop"
+                    alt="Аватар Софії"
+                    class="w-12 h-12 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p class="font-semibold">Софія Мельник</p>
+                    <p class="text-gray-400 text-sm">Студентка, любить нічні ігри</p>
+                  </div>
+                </footer>
+              </article>
+            </div>
+            <!-- Слайд 5 -->
+            <div class="swiper-slide h-auto">
+              <article class="bg-[#1a2238] rounded-2xl p-6 md:p-8 h-full flex flex-col border border-white/5">
+                <div class="flex gap-1 mb-4 text-yellow-400" role="img" aria-label="Рейтинг 5 з 5 зірок">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.363 1.118l1.286 3.958c.3.922-.755 1.688-1.539 1.118l-3.368-2.447a1 1 0 00-1.175 0l-3.368 2.447c-.784.57-1.838-.196-1.539-1.118l1.286-3.958a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.951-.69l1.285-3.958z"/></svg>
+                </div>
+                <blockquote class="text-gray-300 leading-relaxed mb-6 flex-1">
+                  Святкував тут день народження — окремий VIP-зал з PS5 справив фурор на друзях.
+                  Замовляв заздалегідь, усе організували на вищому рівні.
+                </blockquote>
+                <footer class="flex items-center gap-4">
+                  <img
+                    src="https://images.pexels.com/photos/5308640/pexels-photo-5308640.jpeg?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop"
+                    alt="Аватар Артема"
+                    class="w-12 h-12 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p class="font-semibold">Артем Бондаренко</p>
+                    <p class="text-gray-400 text-sm">Гість VIP-залу</p>
+                  </div>
+                </footer>
+              </article>
+            </div>
+          </div>
+
+          <!-- Стрілки навігації -->
+          <button type="button" class="swiper-button-prev reviews-nav" aria-label="Попередній відгук"></button>
+          <button type="button" class="swiper-button-next reviews-nav" aria-label="Наступний відгук"></button>
+
+          <!-- Пагінація -->
+          <div class="swiper-pagination reviews-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея інтер'єру комп'ютерного клубу -->
+    <section class="py-16 px-4 md:py-24" aria-label="Галерея інтер'єру комп'ютерного клубу">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4">Інтер'єр CyberZone</h2>
+          <p class="text-gray-400 text-base md:text-lg">
+            Ігрові станції, неонове підсвічування та турнірна зона. Натисніть на фото, щоб розглянути деталі
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+          <a href="https://images.pexels.com/photos/9072394/pexels-photo-9072394.jpeg?auto=compress&cs=tinysrgb&w=1600"
+             data-fancybox="gaming-club-gallery"
+             data-caption="Игрові станції з RGB-підсвіткою та зручними кріслами"
+             class="group overflow-hidden rounded-2xl border border-white/5">
+            <img src="https://images.pexels.com/photos/9072394/pexels-photo-9072394.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Игрові комп'ютери з RGB-підсвіткою"
+                 class="w-full h-64 md:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                 loading="lazy" />
+          </a>
+          <a href="https://images.pexels.com/photos/9072216/pexels-photo-9072216.jpeg?auto=compress&cs=tinysrgb&w=1600"
+             data-fancybox="gaming-club-gallery"
+             data-caption="Турнірна зона з неоновим освітленням"
+             class="group overflow-hidden rounded-2xl border border-white/5">
+            <img src="https://images.pexels.com/photos/9072216/pexels-photo-9072216.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Ігрова зала з неоновим підсвічуванням"
+                 class="w-full h-64 md:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                 loading="lazy" />
+          </a>
+          <a href="https://images.pexels.com/photos/7862491/pexels-photo-7862491.jpeg?auto=compress&cs=tinysrgb&w=1600"
+             data-fancybox="gaming-club-gallery"
+             data-caption="Сучасні ігрові місця з потужними ПК"
+             class="group overflow-hidden rounded-2xl border border-white/5">
+            <img src="https://images.pexels.com/photos/7862491/pexels-photo-7862491.jpeg?auto=compress&cs=tinysrgb&w=800"
+                 alt="Сучасне ігрове місце з ПК"
+                 class="w-full h-64 md:h-72 object-cover transition-transform duration-500 group-hover:scale-105"
+                 loading="lazy" />
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="section-space section-muted" id="faq" aria-labelledby="faq-title">
@@ -1394,5 +1580,9 @@
   <script src="js/account.js" defer></script>
   <script src="js/tournaments.js" defer></script>
   <script src="js/validation.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
