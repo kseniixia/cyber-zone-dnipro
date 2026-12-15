@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   });
 
-  // Галерея кав'ярні: lightbox з плавним fade-ефектом та зумом
+  // Галерея комп'ютерного клубу: lightbox з плавним fade-ефектом та зумом
   Fancybox.bind('[data-fancybox="gaming-club-gallery"]', {
     animated: true,
     showClass: 'fancybox-fadeIn',
