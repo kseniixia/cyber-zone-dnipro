@@ -36,14 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   });
 
-  // Галерея комп'ютерного клубу: lightbox з плавним fade-ефектом та зумом
+  // Галерея комп'ютерного клубу: lightbox з fade-ефектом та зумом
   Fancybox.bind('[data-fancybox="gaming-club-gallery"]', {
-    animated: true,
-    showClass: 'fancybox-fadeIn',
-    hideClass: 'fancybox-fadeOut',
-    Toolbar: { display: { left: [], middle: [], right: ['zoomIn', 'close'] } },
-    Images: { zoom: true, panZoom: true },
-  });
+  Carousel: { transition: 'fade' },
+  showClass: 'f-fadeIn',
+  Images: { Panzoom: { maxScale: 3 } },
+});
 
   // Ефект друкування тексту в Hero-секції
   const typed = new Typed('#typed-text', {
