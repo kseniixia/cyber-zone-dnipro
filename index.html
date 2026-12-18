@@ -991,6 +991,180 @@
       </figure>
     </section>
 
+<section
+  id="tournament-planner"
+  aria-labelledby="tp-title"
+  class="bg-[#121829] px-4 py-16 text-[#EAF0FF] sm:px-6 lg:py-20"
+>
+  <div class="mx-auto max-w-6xl">
+    <header class="mb-8">
+      <h2 id="tp-title" class="text-3xl font-bold sm:text-4xl">
+        Планування турніру
+      </h2>
+      <p class="mt-3 max-w-2xl text-[#9AA6C7]">
+        Налаштуйте турнір — тут з’явиться орієнтовний розклад і його підсумки.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
+      <form id="tp-form" aria-labelledby="tp-title" class="space-y-5 rounded-xl border border-[#5A6488] bg-[#121829] p-4 sm:p-6">
+        <div>
+          <label for="tp-game" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+            Гра
+          </label>
+          <select
+            id="tp-game"
+            name="game"
+            required
+            aria-describedby="tp-error-game"
+            aria-invalid="false"
+            class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40"
+          >
+            <option value="" selected disabled>Оберіть гру</option>
+            <option value="cs2">CS2</option>
+            <option value="dota2">Dota 2</option>
+            <option value="ea-fc-2026">EA FC 2026</option>
+            <option value="rocket-league">Rocket League</option>
+          </select>
+          <p id="tp-error-game" class="mt-1 text-sm text-[#FF5C7A]" aria-live="polite"></p>
+        </div>
+
+        <div>
+          <label for="tp-format" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+            Формат турніру
+          </label>
+          <select
+            id="tp-format"
+            name="format"
+            required
+            aria-describedby="tp-error-format"
+            aria-invalid="false"
+            class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40"
+          >
+            <option value="single-elimination">На вибування</option>
+            <option value="round-robin">Кожен з кожним</option>
+          </select>
+          <p id="tp-error-format" class="mt-1 text-sm text-[#FF5C7A]" aria-live="polite"></p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:items-end">
+          <div>
+            <label for="tp-teams" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+              Кількість команд
+            </label>
+            <input
+              id="tp-teams"
+              name="teams"
+              type="number"
+              min="2"
+              max="32"
+              step="1"
+              required
+              aria-describedby="tp-error-teams"
+              aria-invalid="false"
+              class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40"
+            />
+            <p id="tp-error-teams" class="mt-1 text-sm text-[#FF5C7A]" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="tp-duration" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+              Тривалість матчу, хв
+            </label>
+            <input
+              id="tp-duration"
+              name="duration"
+              type="number"
+              min="10"
+              max="120"
+              step="1"
+              required
+              aria-describedby="tp-error-duration"
+              aria-invalid="false"
+              class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40"
+            />
+            <p id="tp-error-duration" class="mt-1 text-sm text-[#FF5C7A]" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="tp-stations" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+              Кількість ігрових станцій
+            </label>
+            <input
+              id="tp-stations"
+              name="stations"
+              type="number"
+              min="1"
+              max="10"
+              step="1"
+              required
+              aria-describedby="tp-error-stations"
+              aria-invalid="false"
+              class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40"
+            />
+            <p id="tp-error-stations" class="mt-1 text-sm text-[#FF5C7A]" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <label for="tp-start" class="mb-2 block text-sm font-medium text-[#9AA6C7]">
+              Час початку
+            </label>
+            <input
+              id="tp-start"
+              name="start"
+              type="time"
+              required
+              aria-describedby="tp-error-start"
+              aria-invalid="false"
+              class="min-h-12 w-full rounded-lg border border-[#5A6488] bg-[#0A0E1A] px-4 py-3 text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:border-[#00E5FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/40"
+            />
+            <p id="tp-error-start" class="mt-1 text-sm text-[#FF5C7A]" aria-live="polite"></p>
+          </div>
+        </div>
+      </form>
+
+      <aside
+        id="tp-result"
+        aria-labelledby="tp-result-title"
+        aria-live="polite"
+        aria-atomic="true"
+        class="rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-5 sm:p-6"
+      >
+        <h3 id="tp-result-title" class="mb-5 text-xl font-semibold text-[#EAF0FF]">
+          Результати турніру
+        </h3>
+
+        <dl class="space-y-4">
+          <div class="flex items-start justify-between gap-4 border-b border-[#5A6488] pb-3">
+            <dt class="text-[#9AA6C7]">Кількість матчів</dt>
+            <dd id="tp-result-matches" class="text-right font-semibold text-[#00E5FF]">—</dd>
+          </div>
+          <div class="flex items-start justify-between gap-4 border-b border-[#5A6488] pb-3">
+            <dt class="text-[#9AA6C7]">Кількість раундів</dt>
+            <dd id="tp-result-rounds" class="text-right font-semibold text-[#00E5FF]">—</dd>
+          </div>
+          <div class="flex items-start justify-between gap-4 border-b border-[#5A6488] pb-3">
+            <dt class="text-[#9AA6C7]">Загальна тривалість</dt>
+            <dd id="tp-result-duration" class="text-right font-semibold text-[#EAF0FF]">—</dd>
+          </div>
+          <div class="flex items-start justify-between gap-4 border-b border-[#5A6488] pb-3">
+            <dt class="text-[#9AA6C7]">Орієнтовний час завершення</dt>
+            <dd id="tp-result-end" class="text-right font-semibold text-[#EAF0FF]">—</dd>
+          </div>
+          <div class="flex items-start justify-between gap-4">
+            <dt class="text-[#9AA6C7]">Кількість учасників</dt>
+            <dd id="tp-result-players" class="text-right font-semibold text-[#B79BFF]">—</dd>
+          </div>
+        </dl>
+
+        <p class="mt-5 text-sm leading-6 text-[#9AA6C7]">
+          Розрахунок орієнтовний і не враховує перерви чи затримки між матчами.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
      <!-- Секція відгуків -->
     <section class="py-16 px-4 md:py-24" aria-label="Відгуки клієнтів">
       <div class="max-w-6xl mx-auto">
@@ -1580,6 +1754,7 @@
   <script src="js/account.js" defer></script>
   <script src="js/tournaments.js" defer></script>
   <script src="js/validation.js" defer></script>
+  <script src="js/widget.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
