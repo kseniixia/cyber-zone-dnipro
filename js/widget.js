@@ -3,6 +3,7 @@ function initializeTournamentPlanner() {
   const form = document.getElementById("tp-form");
 
   if (!form) {
+    console.warn('Планувальник турніру не ініціалізовано: не знайдено форму "#tp-form".');
     return;
   }
 
@@ -27,6 +28,7 @@ function initializeTournamentPlanner() {
     end: document.getElementById("tp-result-end"),
     players: document.getElementById("tp-result-players"),
   };
+  const resultsAnnouncement = document.getElementById("tp-results-announcement");
 
   // Очищає ті результати, для яких наявні DOM-елементи.
   function clearMissingResults(resultElements) {
@@ -64,20 +66,30 @@ function initializeTournamentPlanner() {
   const startError = document.getElementById("tp-error-start");
 
   const missingElements = [
-    ...Object.entries(fields),
-    ...Object.entries(selectErrors),
-    ...Object.entries(results),
-    ["startError", startError],
-    ...Object.values(numericFields).map(({ error }, index) => [
-      ["teams", "duration", "stations"][index],
+    ...Object.entries(fields).map(([name, element]) => [`tp-${name}`, element]),
+    ...Object.entries(selectErrors).map(([name, element]) => [
+      `tp-error-${name}`,
+      element,
+    ]),
+    ...Object.entries(results).map(([name, element]) => [
+      `tp-result-${name}`,
+      element,
+    ]),
+    ["tp-results-announcement", resultsAnnouncement],
+    ["tp-error-start", startError],
+    ...Object.entries(numericFields).map(([name, { error }]) => [
+      `tp-error-${name}`,
       error,
     ]),
   ]
     .filter(([, element]) => !element)
-    .map(([name]) => name);
+    .map(([id]) => `#${id}`);
 
   if (missingElements.length > 0) {
     clearMissingResults(results);
+    console.warn(
+      `Планувальник турніру не ініціалізовано: не знайдено обов’язкові елементи DOM: ${missingElements.join(", ")}.`,
+    );
     return;
   }
 
@@ -297,10 +309,24 @@ function initializeTournamentPlanner() {
     results.players.textContent = String(teams * teamSize);
   }
 
+  // Оголошує короткий підсумок після завершення зміни поля.
+  function announceResults() {
+    const message = results.matches.textContent === "—"
+      ? "Розклад не розраховано. Перевірте введені дані."
+      : `Розклад оновлено: матчів ${results.matches.textContent}, раундів ${results.rounds.textContent}, завершення ${results.end.textContent}.`;
+
+    if (resultsAnnouncement.textContent !== message) {
+      resultsAnnouncement.textContent = message;
+    }
+  }
+
   // Перераховує віджет одразу під час введення та після підтвердження зміни.
   Object.values(fields).forEach((field) => {
     field.addEventListener("input", updateResults);
-    field.addEventListener("change", updateResults);
+    field.addEventListener("change", () => {
+      updateResults();
+      announceResults();
+    });
   });
 
   updateResults();
