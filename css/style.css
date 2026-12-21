@@ -1009,6 +1009,17 @@ h3 {
         font-size: 0.95rem;
       }
 
+.reviews-swiper.swiper {
+  padding-bottom: 4rem;
+}
+
+.reviews-swiper .swiper-wrapper {
+  display: grid;
+  grid-auto-columns: max-content;
+  grid-auto-flow: column;
+  grid-template-rows: 1fr;
+}
+
 .reviews-swiper .reviews-pagination .swiper-pagination-bullet {
   display: inline-grid;
   width: 32px;
