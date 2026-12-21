@@ -1,17 +1,25 @@
-const SWIPER_CSS_URL = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
-const SWIPER_JS_URL = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
-const FANCYBOX_CSS_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css';
-const FANCYBOX_JS_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js';
+const SWIPER_CSS_URL = 'https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css';
+const SWIPER_CSS_INTEGRITY = 'sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51';
+const SWIPER_JS_URL = 'https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js';
+const SWIPER_JS_INTEGRITY = 'sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav';
+const FANCYBOX_CSS_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css';
+const FANCYBOX_CSS_INTEGRITY = 'sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb';
+const FANCYBOX_JS_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js';
+const FANCYBOX_JS_INTEGRITY = 'sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18';
 const TYPED_JS_URL = 'https://cdn.jsdelivr.net/npm/typed.js@2.0.12';
 const loadedResources = new Map();
 
 // Асинхронно завантажує та кешує зовнішній скрипт.
-function loadScript(url) {
+function loadScript(url, integrity) {
   if (!loadedResources.has(url)) {
     loadedResources.set(url, new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = url;
       script.async = true;
+      if (integrity) {
+        script.integrity = integrity;
+        script.crossOrigin = 'anonymous';
+      }
       script.addEventListener('load', resolve, { once: true });
       script.addEventListener('error', () => reject(new Error(`Unable to load script: ${url}`)), { once: true });
       document.head.append(script);
@@ -22,12 +30,16 @@ function loadScript(url) {
 }
 
 // Асинхронно завантажує та кешує таблицю стилів.
-function loadStylesheet(url) {
+function loadStylesheet(url, integrity) {
   if (!loadedResources.has(url)) {
     loadedResources.set(url, new Promise((resolve, reject) => {
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
       stylesheet.href = url;
+      if (integrity) {
+        stylesheet.integrity = integrity;
+        stylesheet.crossOrigin = 'anonymous';
+      }
       stylesheet.addEventListener('load', resolve, { once: true });
       stylesheet.addEventListener('error', () => reject(new Error(`Unable to load stylesheet: ${url}`)), { once: true });
       document.head.append(stylesheet);
@@ -69,7 +81,10 @@ function initializeReviews() {
   const playIcon = autoplayToggle?.querySelector('[data-autoplay-play]');
   const pauseIcon = autoplayToggle?.querySelector('[data-autoplay-pause]');
 
-  return Promise.all([loadStylesheet(SWIPER_CSS_URL), loadScript(SWIPER_JS_URL)])
+  return Promise.all([
+    loadStylesheet(SWIPER_CSS_URL, SWIPER_CSS_INTEGRITY),
+    loadScript(SWIPER_JS_URL, SWIPER_JS_INTEGRITY),
+  ])
     .then(() => {
       const swiper = new window.Swiper('.reviews-swiper', {
         loop: true,
@@ -147,7 +162,10 @@ function initializeReviews() {
 
 // Підключає Fancybox для галереї.
 function initializeGallery() {
-  return Promise.all([loadStylesheet(FANCYBOX_CSS_URL), loadScript(FANCYBOX_JS_URL)])
+  return Promise.all([
+    loadStylesheet(FANCYBOX_CSS_URL, FANCYBOX_CSS_INTEGRITY),
+    loadScript(FANCYBOX_JS_URL, FANCYBOX_JS_INTEGRITY),
+  ])
     .then(() => {
       window.Fancybox.bind('[data-fancybox="gaming-club-gallery"]', {
         Carousel: { transition: 'fade' },
