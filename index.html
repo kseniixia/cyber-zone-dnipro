@@ -158,22 +158,24 @@
 
   <main id="main-content">
     <section class="hero section-space" id="top" aria-labelledby="hero-title">
-      <video class="hero-video" muted loop playsinline preload="none" poster="assets/images/hero_poster.webp" aria-hidden="true" tabindex="-1">
-        <source data-src="assets/images/hero_bg.webm" type="video/webm">
-      </video>
-      <button
-        id="hero-video-toggle"
-        type="button"
-        aria-label="Відтворити фонове відео"
-        class="hero-video-toggle flex h-12 w-12 min-h-12 items-center justify-center rounded-full border border-[#5A6488] text-[#EAF0FF] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
-      >
-        <svg data-video-play viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-        <svg data-video-pause viewBox="0 0 24 24" class="hidden h-5 w-5" fill="currentColor" aria-hidden="true">
-          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-        </svg>
-      </button>
+      <div class="hero-media">
+        <video class="hero-video" muted loop playsinline preload="none" poster="assets/images/hero_poster.webp" aria-hidden="true" tabindex="-1">
+          <source data-src="assets/images/hero_bg.webm" type="video/webm">
+        </video>
+        <button
+          id="hero-video-toggle"
+          type="button"
+          aria-label="Відтворити фонове відео"
+          class="hero-video-toggle flex h-12 w-12 min-h-12 items-center justify-center rounded-full border border-[#5A6488] text-[#EAF0FF] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+        >
+          <svg data-video-play viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg data-video-pause viewBox="0 0 24 24" class="hidden h-5 w-5" fill="currentColor" aria-hidden="true">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="live-badge">

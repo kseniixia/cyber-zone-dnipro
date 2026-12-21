@@ -275,9 +275,12 @@ h3 {
   padding-block: var(--space-5);
 }
 
-.hero-video {
+.hero-media {
   grid-area: 1 / 1;
   z-index: 0;
+}
+
+.hero-video {
   display: block;
   width: min(var(--container-width), calc(100% - 48px));
   height: auto;
@@ -743,6 +746,19 @@ h3 {
   }
 }
 
+@media (max-width: 768px) {
+  .hero-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-video-toggle {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -765,8 +781,13 @@ h3 {
     padding-block: 0;
   }
 
-  .hero-video {
+  .hero-media {
     grid-area: 1 / 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-video {
     width: 100%;
     aspect-ratio: 16 / 9;
     margin: 0;
