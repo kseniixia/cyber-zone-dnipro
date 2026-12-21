@@ -7,6 +7,7 @@ const FANCYBOX_CSS_INTEGRITY = 'sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE
 const FANCYBOX_JS_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js';
 const FANCYBOX_JS_INTEGRITY = 'sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18';
 const TYPED_JS_URL = 'https://cdn.jsdelivr.net/npm/typed.js@2.0.12';
+const TYPED_JS_INTEGRITY = 'sha384-NMn9+T8zIKnDUstqb5le7vdLNSyAgSU9DtEPT/b7ks9NJQpPk4Dc9b1tI8oyzimc';
 const loadedResources = new Map();
 
 // Асинхронно завантажує та кешує зовнішній скрипт.
@@ -178,18 +179,21 @@ function initializeGallery() {
 // Запускає анімацію заголовка після завантаження сторінки.
 function loadTypedAfterPageLoad() {
   window.addEventListener('load', () => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionPreference.matches) return;
+
     // Створює ефект набору, коли браузер має вільний час.
     const initializeTyped = () => {
       const typedElement = document.querySelector('#typed-text');
       const heroTitle = document.querySelector('#hero-title');
 
-      if (!typedElement || !heroTitle) {
+      if (motionPreference.matches || !typedElement || !heroTitle) {
         return;
       }
 
       heroTitle.style.minHeight = `${heroTitle.getBoundingClientRect().height}px`;
 
-      loadScript(TYPED_JS_URL)
+      loadScript(TYPED_JS_URL, TYPED_JS_INTEGRITY)
         .then(() => {
           new window.Typed(typedElement, {
             strings: ['Твоя арена.', 'Твій максимальний FPS.', 'Топове залізо 24/7.'],
