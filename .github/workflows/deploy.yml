@@ -15,6 +15,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build:css
-      - run: npm install —global vercel@latest
-      - run: vercel pull —yes —environment=production —token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel deploy —prod —yes —token=${{ secrets.VERCEL_TOKEN }}
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
