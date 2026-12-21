@@ -64,27 +64,40 @@ function loadWhenNear(element, loadFeature) {
 
 // Підключає Swiper і запускає слайдер відгуків.
 function initializeReviews() {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const autoplayToggle = document.querySelector('#reviews-autoplay-toggle');
+  const playIcon = autoplayToggle?.querySelector('[data-autoplay-play]');
+  const pauseIcon = autoplayToggle?.querySelector('[data-autoplay-pause]');
+
   return Promise.all([loadStylesheet(SWIPER_CSS_URL), loadScript(SWIPER_JS_URL)])
     .then(() => {
-      new window.Swiper('.reviews-swiper', {
+      const swiper = new window.Swiper('.reviews-swiper', {
         loop: true,
         slidesPerView: 1,
         spaceBetween: 24,
         grabCursor: true,
         keyboard: { enabled: true },
-        a11y: true,
+        a11y: {
+          prevSlideMessage: 'Попередній відгук',
+          nextSlideMessage: 'Наступний відгук',
+          firstSlideMessage: 'Це перший відгук',
+          lastSlideMessage: 'Це останній відгук',
+          paginationBulletMessage: 'Перейти до відгуку {{index}}',
+          slideLabelMessage: '{{index}} з {{slidesLength}}',
+        },
         breakpoints: {
           640: { slidesPerView: 2, spaceBetween: 24 },
           1024: { slidesPerView: 3, spaceBetween: 32 },
         },
         autoplay: {
+          enabled: !motionPreference.matches,
           delay: 3500,
           disableOnInteraction: false,
           pauseOnMouseEnter: true,
         },
         navigation: {
-          nextEl: '.reviews-swiper .swiper-button-next',
-          prevEl: '.reviews-swiper .swiper-button-prev',
+          nextEl: '.reviews-controls .swiper-button-next',
+          prevEl: '.reviews-controls .swiper-button-prev',
         },
         pagination: {
           el: '.reviews-swiper .reviews-pagination',
@@ -92,6 +105,43 @@ function initializeReviews() {
           bulletElement: 'button',
         },
       });
+
+      const updateAutoplayToggle = () => {
+        const isPlaying = swiper.autoplay.running;
+        autoplayToggle?.setAttribute(
+          'aria-label',
+          isPlaying
+            ? 'Призупинити автоматичне гортання відгуків'
+            : 'Відтворити автоматичне гортання відгуків',
+        );
+        playIcon?.classList.toggle('hidden', isPlaying);
+        pauseIcon?.classList.toggle('hidden', !isPlaying);
+      };
+
+      autoplayToggle?.addEventListener('click', () => {
+        if (swiper.autoplay.running) {
+          swiper.autoplay.stop();
+        } else {
+          swiper.autoplay.start();
+        }
+        updateAutoplayToggle();
+      });
+
+      swiper.el.addEventListener('focusin', () => {
+        if (swiper.autoplay.running) {
+          swiper.autoplay.stop();
+          updateAutoplayToggle();
+        }
+      });
+
+      motionPreference.addEventListener('change', (event) => {
+        if (event.matches && swiper.autoplay.running) {
+          swiper.autoplay.stop();
+          updateAutoplayToggle();
+        }
+      });
+
+      updateAutoplayToggle();
     });
 }
 
@@ -146,25 +196,66 @@ function loadTypedAfterPageLoad() {
 document.addEventListener('DOMContentLoaded', () => {
   const heroVideo = document.querySelector('.hero-video');
   const videoSource = heroVideo?.querySelector('source[data-src]');
+  const videoToggle = document.querySelector('#hero-video-toggle');
 
-  if (heroVideo && videoSource) {
+  if (heroVideo && videoSource && videoToggle) {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const playIcon = videoToggle.querySelector('[data-video-play]');
+    const pauseIcon = videoToggle.querySelector('[data-video-pause]');
+    let userControlledPlayback = false;
+
+    const updateVideoToggle = () => {
+      const isPlaying = !heroVideo.paused && !heroVideo.ended;
+      videoToggle.setAttribute(
+        'aria-label',
+        isPlaying ? 'Призупинити фонове відео' : 'Відтворити фонове відео',
+      );
+      playIcon?.classList.toggle('hidden', isPlaying);
+      pauseIcon?.classList.toggle('hidden', !isPlaying);
+    };
+
+    const startVideo = () => {
+      if (!videoSource.hasAttribute('src')) {
+        videoSource.src = videoSource.dataset.src;
+        heroVideo.load();
+      }
+
+      heroVideo.play().catch((error) => {
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+          console.error('Hero video playback failed.', error);
+        }
+      });
+    };
+
+    videoToggle.addEventListener('click', () => {
+      userControlledPlayback = true;
+      if (heroVideo.paused) {
+        startVideo();
+      } else {
+        heroVideo.pause();
+      }
+    });
+    heroVideo.addEventListener('play', updateVideoToggle);
+    heroVideo.addEventListener('pause', updateVideoToggle);
+    heroVideo.addEventListener('ended', updateVideoToggle);
+    motionPreference.addEventListener('change', (event) => {
+      if (event.matches) {
+        heroVideo.pause();
+      }
+    });
+    updateVideoToggle();
+
     window.addEventListener('load', () => {
-      // Завантажує відео, враховуючи налаштування економії даних і руху.
       const loadVideo = () => {
         if (
-          navigator.connection?.saveData === true
-          || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          userControlledPlayback
+          || motionPreference.matches
+          || navigator.connection?.saveData === true
         ) {
           return;
         }
 
-        videoSource.src = videoSource.dataset.src;
-        heroVideo.load();
-        heroVideo.play().catch((error) => {
-          if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-            console.error('Hero video playback failed.', error);
-          }
-        });
+        startVideo();
       };
 
       if ('requestIdleCallback' in window) {

@@ -1,6 +1,23 @@
 const dialog = document.getElementById("login-dialog");
 const loginView = dialog.querySelector("[data-login-view]"), registerView = dialog.querySelector("[data-register-view]");
 const loginForm = document.getElementById("login-form"), registerForm = document.getElementById("register-form"), loginError = dialog.querySelector("[data-login-error]");
+let dialogReturnFocus = null;
+
+const isVisibleFocusTarget = (element) => {
+  if (
+    !element
+    || element.disabled
+    || element.closest("[hidden], .hidden")
+    || (element.closest("details:not([open])") && !element.matches("summary"))
+  ) {
+    return false;
+  }
+
+  const styles = getComputedStyle(element);
+  return styles.display !== "none"
+    && styles.visibility !== "hidden"
+    && element.getClientRects().length > 0;
+};
 
 // Перемикає форми входу та реєстрації.
 function setMode(mode) {
@@ -28,13 +45,31 @@ function updateAuth(session) {
 }
 
 document.querySelectorAll("[data-open-login]").forEach((button) => button.addEventListener("click", () => {
-  document.querySelector("details[open]")?.removeAttribute("open");
+  const menu = button.closest("details");
+  dialogReturnFocus = menu?.open ? menu.querySelector("summary") : button;
+  menu?.removeAttribute("open");
   setMode("login");
   dialog.showModal();
   loginForm.querySelector("input").focus();
 }));
 dialog.querySelector("[data-close-login]").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && dialog.open) {
+    event.preventDefault();
+    dialog.close();
+  }
+});
+dialog.addEventListener("close", () => {
+  const fallbackTargets = [
+    document.querySelector("header details > summary"),
+    document.querySelector("header [data-user-view] [data-user-name]"),
+    document.querySelector("header [data-open-login]"),
+  ];
+  const target = [dialogReturnFocus, ...fallbackTargets].find(isVisibleFocusTarget);
+  dialogReturnFocus = null;
+  target?.focus();
+});
 dialog.querySelector("[data-show-register]").addEventListener("click", () => setMode("register"));
 dialog.querySelector("[data-show-login]").addEventListener("click", () => setMode("login"));
 

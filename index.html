@@ -152,9 +152,22 @@
 
   <main id="main-content">
     <section class="hero section-space" id="top" aria-labelledby="hero-title">
-      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="assets/images/hero_poster.webp" aria-hidden="true" tabindex="-1">
+      <video class="hero-video" muted loop playsinline preload="none" poster="assets/images/hero_poster.webp" aria-hidden="true" tabindex="-1">
         <source data-src="assets/images/hero_bg.webm" type="video/webm">
       </video>
+      <button
+        id="hero-video-toggle"
+        type="button"
+        aria-label="Відтворити фонове відео"
+        class="hero-video-toggle flex h-12 w-12 min-h-12 items-center justify-center rounded-full border border-[#5A6488] text-[#EAF0FF] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+      >
+        <svg data-video-play viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg data-video-pause viewBox="0 0 24 24" class="hidden h-5 w-5" fill="currentColor" aria-hidden="true">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="live-badge">
@@ -592,11 +605,11 @@
                 <fieldset class="mt-2">
                   <legend class="mb-2 text-sm font-semibold text-[#EAF0FF]">Периферія</legend>
                   <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#9AA6C7]">
+                    <label class="flex min-h-12 items-center gap-3 text-sm text-[#9AA6C7]">
                       <input class="h-4 w-4 accent-[#7B2FFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="checkbox" name="peripherals" value="mechanical-keyboard-headset">
                       <span>Механічна клавіатура / гарнітура</span>
                     </label>
-                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#9AA6C7]">
+                    <label class="flex min-h-12 items-center gap-3 text-sm text-[#9AA6C7]">
                       <input class="h-4 w-4 accent-[#7B2FFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="checkbox" name="peripherals" value="gaming-mouse">
                       <span>Ігрова миша</span>
                     </label>
@@ -622,7 +635,7 @@
         <section id="booking-step-map" aria-label="Крок 2: вибір місць" hidden>
           <div class="booking-card">
             <h3 class="mb-6 text-[#EAF0FF]">Оберіть місця</h3>
-            <div id="seat-grid" class="grid w-full grid-cols-10 gap-1 sm:gap-2" role="group" aria-label="Схема залу, 50 місць"></div>
+            <div id="seat-grid" class="grid w-full gap-1 sm:gap-2" role="group" aria-label="Схема залу, 50 місць"></div>
             <template id="seat-button-template">
               <button type="button" class="aspect-square min-w-0 w-full rounded-md border border-[#5A6488] bg-[#0A0E1A] p-0 text-[10px] font-semibold leading-none text-[#EAF0FF] transition-colors hover:border-[#B79BFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] sm:text-sm"></button>
             </template>
@@ -710,11 +723,11 @@
                 <fieldset class="rounded-xl border border-[#5A6488] p-4 md:p-6">
                   <legend class="px-2 font-[family-name:var(--font-heading)] text-xl font-bold text-[#EAF0FF]">Спосіб оплати</legend>
                   <div class="space-y-3">
-                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#9AA6C7]">
+                    <label class="flex min-h-12 items-center gap-3 text-sm text-[#9AA6C7]">
                       <input class="h-4 w-4 accent-[#7B2FFF]" type="radio" name="paymentMethod" value="online" disabled>
                       <span>Онлайн <span class="block text-xs">Недоступно в демо-версії</span></span>
                     </label>
-                    <label class="flex min-h-11 items-center gap-3 text-sm text-[#EAF0FF]">
+                    <label class="flex min-h-12 items-center gap-3 text-sm text-[#EAF0FF]">
                       <input class="h-4 w-4 accent-[#7B2FFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]" type="radio" name="paymentMethod" value="reception" checked>
                       <span>На ресепшені</span>
                     </label>
@@ -1331,12 +1344,25 @@
             </div>
           </div>
 
-          <!-- Стрілки навігації -->
-          <button type="button" class="swiper-button-prev reviews-nav" aria-label="Попередній відгук"></button>
-          <button type="button" class="swiper-button-next reviews-nav" aria-label="Наступний відгук"></button>
-
           <!-- Пагінація -->
           <div class="swiper-pagination reviews-pagination"></div>
+        </div>
+        <div class="reviews-controls mt-3 flex items-center justify-center gap-3">
+          <button type="button" class="swiper-button-prev reviews-nav" aria-label="Попередній відгук"></button>
+          <button
+            id="reviews-autoplay-toggle"
+            type="button"
+            aria-label="Відтворити автоматичне гортання відгуків"
+            class="flex h-12 w-12 min-h-12 items-center justify-center rounded-full border border-[#5A6488] bg-[#121829] text-[#EAF0FF] transition-colors hover:border-[#00E5FF] hover:text-[#00E5FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+          >
+            <svg data-autoplay-play viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <svg data-autoplay-pause viewBox="0 0 24 24" class="hidden h-5 w-5" fill="currentColor" aria-hidden="true">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+          </button>
+          <button type="button" class="swiper-button-next reviews-nav" aria-label="Наступний відгук"></button>
         </div>
       </div>
     </section>
@@ -1627,7 +1653,7 @@
         aria-describedby="agreement-error"
         class="mt-1 h-5 w-5 shrink-0 rounded border border-[#5A6488] accent-[#00E5FF] transition-colors hover:border-[#B79BFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#121829] data-[validation-state=error]:border-[#FF5C7A] data-[validation-state=success]:border-[#3DDC97] focus-visible:data-[validation-state=error]:border-[#FF5C7A] focus-visible:data-[validation-state=success]:border-[#3DDC97]"
       />
-      <label for="agreement" class="cursor-pointer text-sm leading-6 text-[#9AA6C7]">
+      <label for="agreement" class="flex min-h-12 cursor-pointer items-center text-sm leading-6 text-[#9AA6C7]">
         Погоджуюся з політикою конфіденційності
         <span aria-hidden="true">*</span>
       </label>
