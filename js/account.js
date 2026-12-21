@@ -11,14 +11,7 @@
   const historyEmpty = document.querySelector('#booking-history-empty');
   const historyError = document.querySelector('#booking-history-error');
   const bookAgain = document.querySelector('#book-again');
-  const zoneNames = {
-    standard: 'Standard',
-    pro: 'Pro',
-    vip: 'VIP',
-    console: 'Console',
-    vr: 'VR',
-    lounge: 'Lounge',
-  };
+  const { zoneNames } = window.CyberZoneShared;
 
   const readSession = () => {
     const storedValue = localStorage.getItem('cz_session');

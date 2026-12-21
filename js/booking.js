@@ -30,22 +30,6 @@
     occupied: ['border-[#5A6488]', 'bg-[#5A6488]', 'text-[#EAF0FF]'],
     selected: ['border-[#7B2FFF]', 'bg-[#7B2FFF]', 'text-white'],
   };
-  const prices = {
-    standard: 60,
-    pro: 90,
-    vip: 150,
-    console: 80,
-    vr: 120,
-    lounge: 600,
-  };
-  const zoneNames = {
-    standard: 'Standard',
-    pro: 'Pro',
-    vip: 'VIP',
-    console: 'Console',
-    vr: 'VR',
-    lounge: 'Lounge',
-  };
   const barServices = {
     snacks: { name: 'Снеки', price: 110 },
     lemonade: { name: 'Лимонад', price: 60 },
@@ -110,14 +94,7 @@
     }
   }
 
-  const seatLabel = (count) => {
-    const lastTwoDigits = count % 100;
-    if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return 'місць';
-    const lastDigit = count % 10;
-    if (lastDigit === 1) return 'місце';
-    if (lastDigit >= 2 && lastDigit <= 4) return 'місця';
-    return 'місць';
-  };
+  const { prices, zoneNames, seatLabel } = window.CyberZoneShared;
 
   const isOccupied = (seatNumber) => occupiedRanges.some(
     ([start, end]) => seatNumber >= start && seatNumber <= end,
