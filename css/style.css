@@ -892,7 +892,7 @@ h3 {
   }
 
   .hero-video {
-    display: none;
+    display: block;
   }
 
   .hero {

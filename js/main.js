@@ -1,4 +1,38 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const heroVideo = document.querySelector('.hero-video');
+  const videoSource = heroVideo?.querySelector('source[data-src]');
+
+  if (!heroVideo || !videoSource) {
+    return;
+  }
+
+  window.addEventListener('load', () => {
+    const loadVideo = () => {
+      if (
+        navigator.connection?.saveData === true
+        || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+
+      videoSource.src = videoSource.dataset.src;
+      heroVideo.load();
+      heroVideo.play().catch((error) => {
+        if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+          console.error('Hero video playback failed.', error);
+        }
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadVideo);
+    } else {
+      window.setTimeout(loadVideo, 500);
+    }
+  }, { once: true });
+}, { once: true });
+
+document.addEventListener('DOMContentLoaded', () => {
   const reviewsSwiper = new Swiper('.reviews-swiper', {
     // Нескінченний цикл
     loop: true,
