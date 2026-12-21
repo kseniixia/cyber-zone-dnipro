@@ -15,6 +15,7 @@ window.CyberZoneShared = Object.freeze({
     vr: 'VR',
     lounge: 'Lounge',
   }),
+  // Відмінює слово «місце» відповідно до кількості.
   seatLabel(count) {
     const lastTwoDigits = count % 100;
     if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return 'місць';

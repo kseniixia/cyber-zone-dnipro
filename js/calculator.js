@@ -18,6 +18,7 @@
   ].join('-');
   if (date.value && date.value < date.min) date.value = '';
 
+  // Перераховує вартість за поточними параметрами калькулятора.
   const updateTotal = () => {
     const hourlyPrice = prices[zone.value];
     if (!hourlyPrice) {

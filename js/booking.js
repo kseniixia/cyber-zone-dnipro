@@ -1,4 +1,5 @@
-(() => {
+// Ініціалізує кроки бронювання та їхню взаємодію.
+const initializeBookingWidget = () => {
   const form = document.querySelector('#booking-form');
   const zone = form.elements.zone;
   const bookingDate = form.elements.date;
@@ -52,7 +53,7 @@
     String(today.getDate()).padStart(2, '0'),
   ].join('-');
 
-  // Prefill only valid values supplied by the calculator.
+  // Підставляє лише допустимі значення, передані калькулятором.
   const query = new URLSearchParams(window.location.search);
   const setSelectFromQuery = (select, value) => {
     if ([...select.options].some((option) => option.value === value)) {
@@ -96,10 +97,12 @@
 
   const { prices, zoneNames, seatLabel } = window.CyberZoneShared;
 
+  // Перевіряє, чи зайняте місце за його номером.
   const isOccupied = (seatNumber) => occupiedRanges.some(
     ([start, end]) => seatNumber >= start && seatNumber <= end,
   );
 
+  // Оновлює класи та доступний стан кнопки місця.
   const setSeatState = (button, state) => {
     const previousState = button.dataset.state;
     if (previousState) {
@@ -118,6 +121,7 @@
     }
   };
 
+  // Створює схему місць із поточним станом кожного місця.
   const renderSeatGrid = () => {
     seatGrid.replaceChildren();
     for (let seatNumber = 1; seatNumber <= 50; seatNumber += 1) {
@@ -133,8 +137,10 @@
     }
   };
 
+  // Повертає вибрані місця у зростальному порядку.
   const selectedSeatNumbers = () => [...selectedSeats].sort((a, b) => a - b);
 
+  // Оновлює вибрані місця, загальну суму й доступність переходу.
   const updateSeatSummary = () => {
     const selected = selectedSeatNumbers();
     const count = selected.length;
@@ -158,6 +164,7 @@
     mapTotal.textContent = `${hourlyPrice * hours * multiplier} грн`;
   };
 
+  // Обчислює суму бронювання або повертає null для некоректних параметрів.
   const calculateBookingTotal = () => {
     const hourlyPrice = prices[zone.value];
     const hours = Number(duration.value);
@@ -168,6 +175,7 @@
     return hourlyPrice * hours * (zone.value === 'lounge' ? 1 : seatCount);
   };
 
+  // Форматує дату бронювання для підтвердження.
   const formatDate = (value) => {
     if (!value) return '—';
     return new Intl.DateTimeFormat('uk-UA', {
@@ -178,6 +186,7 @@
     }).format(new Date(`${value}T00:00:00Z`));
   };
 
+  // Формує перелік вибраних послуг і їхню вартість.
   const selectedServices = () => Object.entries(barServices)
     .filter(([serviceId]) => serviceQuantities[serviceId] > 0)
     .map(([id, service]) => ({
@@ -188,6 +197,7 @@
       total: serviceQuantities[id] * service.price,
     }));
 
+  // Оновлює підсумок лише з актуальних параметрів бронювання.
   const updateSummary = () => {
     const reservationTotal = calculateBookingTotal();
     const services = selectedServices();
@@ -197,6 +207,7 @@
       : 'Не обрано';
     const peripheralLabels = [...form.querySelectorAll('input[name="peripherals"]:checked')]
       .map((input) => input.parentElement.querySelector('span').textContent.trim());
+    // Повертає підпис вибраного пункту або повідомлення про відсутність вибору.
     const selectedOptionText = (select) => select.value
       ? select.selectedOptions[0].textContent
       : 'Не обрано';
@@ -228,6 +239,7 @@
       : `${reservationTotal + servicesCost} грн`;
   };
 
+  // Оновлює вартість і пояснення в блоці параметрів.
   const updateTotal = () => {
     const bookingTotal = calculateBookingTotal();
     if (bookingTotal === null) {
@@ -246,12 +258,14 @@
       : `${seatCount} ${seatLabel(seatCount)} × ${hours} год × ${prices[zone.value]} грн`;
   };
 
+  // Перераховує вартість, вибір місць і підсумок бронювання.
   const updateEstimates = () => {
     updateTotal();
     updateSeatSummary();
     updateSummary();
   };
 
+  // Перемикає крок форми та фокусує перший потрібний елемент.
   const showStep = (step) => {
     parametersStep.hidden = step !== 1;
     mapStep.hidden = step !== 2;
@@ -265,9 +279,9 @@
     else if (step === 2) {
       seatGrid.querySelector('button[aria-pressed="true"], button:not([data-state="occupied"])')?.focus();
     } else customerName.focus();
-    updateSummary();
   };
 
+  // Оновлює кількість і доступність кнопок для однієї послуги.
   const updateServiceControls = (serviceId) => {
     const quantity = serviceQuantities[serviceId];
     document.querySelector(`#service-${serviceId}-quantity`).textContent = String(quantity);
@@ -275,11 +289,13 @@
     confirmationForm.querySelector(`[data-service-increase="${serviceId}"]`).disabled = quantity === 5;
   };
 
+  // Синхронізує кнопки послуг і підсумок замовлення.
   const renderServiceTotals = () => {
     Object.keys(barServices).forEach(updateServiceControls);
     updateSummary();
   };
 
+  // Завантажує та перевіряє збережені бронювання.
   const loadBookings = () => {
     const storedValue = localStorage.getItem('cz_bookings');
     if (!storedValue) return [];
@@ -290,6 +306,7 @@
     return bookings;
   };
 
+  // Створює номер, якого ще немає серед бронювань.
   const createBookingNumber = (bookings) => {
     const existingNumbers = new Set(bookings.map((booking) => booking?.number));
     const start = Math.floor(Math.random() * 9000);
@@ -300,12 +317,14 @@
     return null;
   };
 
+  // Показує зрозумілу помилку збереження та записує деталі в консоль.
   const showSaveError = (message, error) => {
     console.error(message, error);
     saveError.textContent = 'Не вдалося зберегти бронювання в цьому браузері. Дані не було втрачено; спробуйте ще раз.';
     saveError.hidden = false;
   };
 
+  // Показує сторінку успішного бронювання.
   const showSuccess = (booking) => {
     progressHeader.hidden = true;
     parametersStep.hidden = true;
@@ -327,6 +346,7 @@
     document.querySelector('#booking-success-title').focus();
   };
 
+  // Показує збережені бронювання в особистому кабінеті.
   const renderCabinet = () => {
     cabinetList.replaceChildren();
     cabinetError.hidden = true;
@@ -368,13 +388,46 @@
     });
   };
 
-  form.querySelectorAll('input, select').forEach((field) => {
-    field.addEventListener('input', updateEstimates);
-    field.addEventListener('change', updateEstimates);
+  const estimateFields = new Set([zone, duration, seats]);
+  const summaryFields = new Set([
+    bookingDate,
+    startTime,
+    form.elements.gpu,
+    form.elements.monitor,
+    form.elements.ram,
+    ...form.querySelectorAll('input[name="peripherals"]'),
+    ...confirmationForm.querySelectorAll('input[name="paymentMethod"]'),
+  ]);
+  const lastFieldValues = new WeakMap();
+  const observedFields = [...estimateFields, ...summaryFields];
+
+  observedFields.forEach((field) => {
+    lastFieldValues.set(
+      field,
+      field.type === 'checkbox' || field.type === 'radio' ? field.checked : field.value,
+    );
   });
 
-  confirmationForm.addEventListener('input', updateSummary);
-  confirmationForm.addEventListener('change', updateSummary);
+  // Ігнорує поля, що не впливають на підсумок, і прибирає дубль подій.
+  const updateForChangedField = (event) => {
+    const field = event.target;
+    if (!estimateFields.has(field) && !summaryFields.has(field)) return;
+
+    const value = field.type === 'checkbox' || field.type === 'radio'
+      ? field.checked
+      : field.value;
+    if (lastFieldValues.get(field) === value) return;
+    lastFieldValues.set(field, value);
+
+    if (estimateFields.has(field)) updateEstimates();
+    else updateSummary();
+  };
+
+  form.addEventListener('input', updateForChangedField);
+  form.addEventListener('change', updateForChangedField);
+  confirmationForm.addEventListener('input', updateForChangedField);
+  confirmationForm.addEventListener('change', updateForChangedField);
+
   confirmationForm.addEventListener('input', (event) => {
     if (event.target === wishes) {
       wishesCount.textContent = `${wishes.value.length}/500`;
@@ -397,6 +450,7 @@
       seatMessage.textContent = 'Кількість місць змінено. Оберіть місця заново.';
       renderSeatGrid();
       updateSeatSummary();
+      updateSummary();
     }
   });
 
@@ -515,4 +569,75 @@
   Object.keys(barServices).forEach(updateServiceControls);
   renderSeatGrid();
   updateEstimates();
+};
+
+// Відкладає побудову віджета до наближення або переходу до бронювання.
+(() => {
+  let initialized = false;
+  let observer;
+  const bookingForm = document.querySelector('#booking-form');
+  if (!bookingForm) return;
+
+  // Гарантує одноразову ініціалізацію віджета.
+  const initializeOnce = () => {
+    if (initialized) return;
+    initialized = true;
+    observer?.disconnect();
+    initializeBookingWidget();
+  };
+
+  // Перевіряє, чи веде посилання на калькулятор або бронювання.
+  const isBookingDestination = (url) => (
+    url.origin === window.location.origin
+    && ['#calculator', '#booking-form'].includes(url.hash)
+  );
+
+  // Ініціалізує віджет, якщо поточний URL веде до бронювання.
+  const initializeFromCurrentLocation = () => {
+    if (isBookingDestination(new URL(window.location.href))) {
+      initializeOnce();
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    if (
+      event.defaultPrevented
+      || event.button !== 0
+      || event.metaKey
+      || event.ctrlKey
+      || event.shiftKey
+      || event.altKey
+    ) {
+      return;
+    }
+
+    const link = event.target instanceof Element
+      ? event.target.closest('a[href]')
+      : null;
+    if (!link || (link.target && link.target !== '_self')) return;
+
+    if (isBookingDestination(new URL(link.href, window.location.href))) {
+      initializeOnce();
+    }
+  }, true);
+
+  document.addEventListener('submit', (event) => {
+    if (event.target instanceof HTMLFormElement && event.target.matches('#calculator form')) {
+      initializeOnce();
+    }
+  }, true);
+  window.addEventListener('hashchange', initializeFromCurrentLocation);
+
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        initializeOnce();
+      }
+    }, { rootMargin: '300px 0px' });
+    observer.observe(bookingForm.closest('#booking-step-parameters') || bookingForm);
+  } else {
+    initializeOnce();
+  }
+
+  initializeFromCurrentLocation();
 })();

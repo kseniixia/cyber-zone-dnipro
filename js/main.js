@@ -5,6 +5,7 @@ const FANCYBOX_JS_URL = 'https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fan
 const TYPED_JS_URL = 'https://cdn.jsdelivr.net/npm/typed.js@2.0.12';
 const loadedResources = new Map();
 
+// Асинхронно завантажує та кешує зовнішній скрипт.
 function loadScript(url) {
   if (!loadedResources.has(url)) {
     loadedResources.set(url, new Promise((resolve, reject) => {
@@ -20,6 +21,7 @@ function loadScript(url) {
   return loadedResources.get(url);
 }
 
+// Асинхронно завантажує та кешує таблицю стилів.
 function loadStylesheet(url) {
   if (!loadedResources.has(url)) {
     loadedResources.set(url, new Promise((resolve, reject) => {
@@ -35,6 +37,7 @@ function loadStylesheet(url) {
   return loadedResources.get(url);
 }
 
+// Завантажує функцію, коли її секція наближається до екрана.
 function loadWhenNear(element, loadFeature) {
   if (!element) {
     return;
@@ -59,6 +62,7 @@ function loadWhenNear(element, loadFeature) {
   observer.observe(element);
 }
 
+// Підключає Swiper і запускає слайдер відгуків.
 function initializeReviews() {
   return Promise.all([loadStylesheet(SWIPER_CSS_URL), loadScript(SWIPER_JS_URL)])
     .then(() => {
@@ -91,6 +95,7 @@ function initializeReviews() {
     });
 }
 
+// Підключає Fancybox для галереї.
 function initializeGallery() {
   return Promise.all([loadStylesheet(FANCYBOX_CSS_URL), loadScript(FANCYBOX_JS_URL)])
     .then(() => {
@@ -102,8 +107,10 @@ function initializeGallery() {
     });
 }
 
+// Запускає анімацію заголовка після завантаження сторінки.
 function loadTypedAfterPageLoad() {
   window.addEventListener('load', () => {
+    // Створює ефект набору, коли браузер має вільний час.
     const initializeTyped = () => {
       const typedElement = document.querySelector('#typed-text');
       const heroTitle = document.querySelector('#hero-title');
@@ -135,12 +142,14 @@ function loadTypedAfterPageLoad() {
   }, { once: true });
 }
 
+// Готує відео та відкладені інтерактивні секції після розбору сторінки.
 document.addEventListener('DOMContentLoaded', () => {
   const heroVideo = document.querySelector('.hero-video');
   const videoSource = heroVideo?.querySelector('source[data-src]');
 
   if (heroVideo && videoSource) {
     window.addEventListener('load', () => {
+      // Завантажує відео, враховуючи налаштування економії даних і руху.
       const loadVideo = () => {
         if (
           navigator.connection?.saveData === true

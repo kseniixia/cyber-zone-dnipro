@@ -10,6 +10,7 @@
   let selectedTournament = '';
   let selectedGame = '';
 
+  // Завантажує та перевіряє збережені заявки на турніри.
   const readEntries = () => {
     const storedValue = localStorage.getItem('cz_tournaments');
     if (!storedValue) return [];
@@ -20,6 +21,7 @@
     return entries;
   };
 
+  // Заповнює дані учасника зі збереженої сесії.
   const prefillParticipant = () => {
     const storedSession = localStorage.getItem('cz_session');
     if (!storedSession) return;
@@ -36,6 +38,7 @@
     }
   };
 
+  // Відкриває форму заявки для вибраного турніру.
   document.querySelectorAll('[data-tournament-open]').forEach((button) => {
     button.addEventListener('click', () => {
       selectedTournament = button.dataset.tournamentName || '';
@@ -60,6 +63,7 @@
     if (event.target === dialog) dialog.close();
   });
 
+  // Перевіряє та зберігає заявку учасника.
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     formError.hidden = true;

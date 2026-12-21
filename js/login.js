@@ -2,6 +2,7 @@ const dialog = document.getElementById("login-dialog");
 const loginView = dialog.querySelector("[data-login-view]"), registerView = dialog.querySelector("[data-register-view]");
 const loginForm = document.getElementById("login-form"), registerForm = document.getElementById("register-form"), loginError = dialog.querySelector("[data-login-error]");
 
+// Перемикає форми входу та реєстрації.
 function setMode(mode) {
   const registering = mode === "register";
   loginView.classList.toggle("hidden", registering);
@@ -11,6 +12,7 @@ function setMode(mode) {
   if (dialog.open) (registering ? registerForm : loginForm).querySelector("input").focus();
 }
 
+// Оновлює інтерфейс після зміни стану авторизації.
 function updateAuth(session) {
   document.querySelectorAll("[data-open-login]").forEach((button) => {
     const userView = button.parentElement.querySelector("[data-user-view]");
@@ -36,6 +38,7 @@ dialog.addEventListener("click", (event) => { if (event.target === dialog) dialo
 dialog.querySelector("[data-show-register]").addEventListener("click", () => setMode("register"));
 dialog.querySelector("[data-show-login]").addEventListener("click", () => setMode("login"));
 
+// Перевіряє обліковий запис і створює сесію входу.
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const account = JSON.parse(localStorage.getItem("cz_account") || "null");
@@ -49,6 +52,7 @@ loginForm.addEventListener("submit", (event) => {
   dialog.close();
 });
 
+// Зберігає новий обліковий запис і створює його сесію.
 registerForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const account = {
@@ -62,6 +66,7 @@ registerForm.addEventListener("submit", (event) => {
   dialog.close();
 });
 
+// Завершує поточну сесію користувача.
 document.querySelectorAll("[data-logout]").forEach((button) => button.addEventListener("click", () => {
   localStorage.removeItem("cz_session");
   updateAuth(null);

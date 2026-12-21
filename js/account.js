@@ -12,9 +12,12 @@
   const historyError = document.querySelector('#booking-history-error');
   const bookAgain = document.querySelector('#book-again');
   const { zoneNames } = window.CyberZoneShared;
+  let lastRenderedSessionValue = null;
+  let lastRenderedBookingsValue = null;
+  let hasRenderedBookings = false;
 
-  const readSession = () => {
-    const storedValue = localStorage.getItem('cz_session');
+  // Читає та перевіряє поточну сесію користувача.
+  const readSession = (storedValue = localStorage.getItem('cz_session')) => {
     if (!storedValue) {
       sessionError.hidden = true;
       return null;
@@ -34,6 +37,7 @@
     }
   };
 
+  // Завантажує та перевіряє список бронювань.
   const readBookings = () => {
     const storedValue = localStorage.getItem('cz_bookings');
     if (!storedValue) return [];
@@ -44,6 +48,7 @@
     return bookings;
   };
 
+  // Форматує дату для відображення в особистому кабінеті.
   const formatDate = (value) => {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
       return value || '—';
@@ -57,15 +62,19 @@
     }).format(date);
   };
 
+  // Повертає назву зони або зрозуміле резервне значення.
   const zoneName = (zone) => zoneNames[zone] || zone || '—';
+  // Форматує перелік місць бронювання.
   const placesText = (places) => Array.isArray(places) && places.length
     ? places.join(', ')
     : '—';
+  // Об’єднує дату й час для короткого відображення.
   const bookingDateTime = (booking) => {
     const date = formatDate(booking?.date);
     return `${date}${booking?.time ? `, ${booking.time}` : ''}`;
   };
 
+  // Заповнює інформацію про найближче бронювання.
   const setNearestBooking = (booking) => {
     document.querySelector('#nearest-zone').textContent = zoneName(booking?.zone);
     document.querySelector('#nearest-datetime').textContent = bookingDateTime(booking);
@@ -81,6 +90,7 @@
     bookAgain.href = bookingUrl.href;
   };
 
+  // Створює елемент історії для одного бронювання.
   const addHistoryEntry = (booking) => {
     const item = document.createElement('li');
     item.className = 'rounded-xl border border-[#5A6488] bg-[#0A0E1A] p-4 md:p-6';
@@ -116,6 +126,7 @@
     historyList.append(item);
   };
 
+  // Перемальовує журнал лише після зміни користувача або бронювань.
   const showBookings = () => {
     historyList.replaceChildren();
     nearestContent.hidden = true;
@@ -131,13 +142,13 @@
       console.error('Не вдалося прочитати cz_bookings.', error);
       nearestError.hidden = false;
       historyError.hidden = false;
-      return;
+      return false;
     }
 
     if (!bookings.length) {
       nearestEmpty.hidden = false;
       historyEmpty.hidden = false;
-      return;
+      return true;
     }
 
     const latestBooking = bookings[bookings.length - 1];
@@ -155,14 +166,22 @@
         return b.index - a.index;
       })
       .forEach(({ booking }) => addHistoryEntry(booking));
+    return true;
   };
 
+  // Оновлює дані акаунта й повторно малює журнал лише за потреби.
   const renderAccount = () => {
-    const session = readSession();
+    const sessionValue = localStorage.getItem('cz_session');
+    const session = readSession(sessionValue);
     const isSignedIn = Boolean(session);
     loginRequired.hidden = isSignedIn;
     accountContent.hidden = !isSignedIn;
-    if (!isSignedIn) return;
+    if (!isSignedIn) {
+      lastRenderedSessionValue = null;
+      lastRenderedBookingsValue = null;
+      hasRenderedBookings = false;
+      return;
+    }
 
     const firstName = typeof session.firstName === 'string' ? session.firstName : '';
     const lastName = typeof session.lastName === 'string' ? session.lastName : '';
@@ -171,7 +190,17 @@
     document.querySelector('#account-first-name').textContent = firstName || '—';
     document.querySelector('#account-last-name').textContent = lastName || '—';
     document.querySelector('#account-phone').textContent = phone || '—';
-    showBookings();
+
+    const bookingsValue = localStorage.getItem('cz_bookings');
+    const shouldRenderBookings = !hasRenderedBookings
+      || sessionValue !== lastRenderedSessionValue
+      || bookingsValue !== lastRenderedBookingsValue;
+
+    if (shouldRenderBookings && showBookings()) {
+      lastRenderedSessionValue = sessionValue;
+      lastRenderedBookingsValue = bookingsValue;
+      hasRenderedBookings = true;
+    }
   };
 
   topUpButton.addEventListener('click', () => {

@@ -28,6 +28,7 @@ function initializeTournamentPlanner() {
     players: document.getElementById("tp-result-players"),
   };
 
+  // Очищає ті результати, для яких наявні DOM-елементи.
   function clearMissingResults(resultElements) {
     Object.values(resultElements).forEach((result) => {
       if (result) {
