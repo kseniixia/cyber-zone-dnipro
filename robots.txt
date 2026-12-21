@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cyber-zone-dnipro.vercel.app/sitemap.xml
