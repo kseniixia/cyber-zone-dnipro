@@ -1008,3 +1008,27 @@ h3 {
         text-align: center;
         font-size: 0.95rem;
       }
+
+.reviews-swiper .reviews-pagination .swiper-pagination-bullet {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  background: transparent;
+  opacity: 1;
+}
+
+.reviews-swiper .reviews-pagination .swiper-pagination-bullet::before {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #9AA6C7;
+  content: "";
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.reviews-swiper .reviews-pagination .swiper-pagination-bullet-active::before {
+  width: 24px;
+  background: #00E5FF;
+}
